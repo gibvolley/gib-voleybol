@@ -50,7 +50,8 @@ let isAdmin=false;function showApp(session){isAdmin=!!session;$('#authPanel').cl
 async function persistAll(){
  const matchRows=db.matches.map(m=>({id:m.id,data:m,updated_at:new Date().toISOString()}));
  const statRows=db.stats.map(s=>({match_id:s.matchId,data:s,updated_at:new Date().toISOString()}));
- if(!isAdmin)throw new Error('Düzenleme için yönetici girişi gerekli.');\n if(matchRows.length){const {error}=await sb.from('gib_matches').upsert(matchRows);if(error)throw error;}
+ if(!isAdmin)throw new Error('Düzenleme için yönetici girişi gerekli.');
+ if(matchRows.length){const {error}=await sb.from('gib_matches').upsert(matchRows);if(error)throw error;}
  if(statRows.length){const {error}=await sb.from('gib_match_stats').upsert(statRows);if(error)throw error;}
  localStorage.setItem(KEY,JSON.stringify(db));
 }
