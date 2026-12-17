@@ -31,3 +31,18 @@ drop policy if exists "Team members can manage match stats" on public.gib_match_
 create policy "Team members can manage match stats"
 on public.gib_match_stats for all to authenticated
 using (true) with check (true);
+
+
+-- Herkes maçları ve istatistikleri giriş yapmadan okuyabilir.
+grant select on table public.gib_matches to anon;
+grant select on table public.gib_match_stats to anon;
+
+drop policy if exists "Anyone can view matches" on public.gib_matches;
+create policy "Anyone can view matches"
+on public.gib_matches for select to anon, authenticated
+using (true);
+
+drop policy if exists "Anyone can view match stats" on public.gib_match_stats;
+create policy "Anyone can view match stats"
+on public.gib_match_stats for select to anon, authenticated
+using (true);
