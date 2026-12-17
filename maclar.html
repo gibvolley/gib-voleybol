@@ -59,7 +59,7 @@ async function loadRemote(){
  setStatus('Ortak maç kayıtları yükleniyor...');
  const [mr,sr]=await Promise.all([sb.from('gib_matches').select('id,data').order('updated_at',{ascending:false}),sb.from('gib_match_stats').select('match_id,data')]);
  if(mr.error)throw mr.error;if(sr.error)throw sr.error;
- if(mr.data.length===0&&localDb.matches.length){
+ if(mr.data.length===0&&localDb.matches.length&&isAdmin){
    db=localDb;
    await persistAll();
    setStatus('Bu cihazdaki mevcut maçlar ortak veritabanına aktarıldı.');
@@ -82,7 +82,8 @@ function render(){
  const labels={aces:'Servis ace',serviceErrors:'Servis hatası',attempts:'Hücum denemesi',kills:'Hücum sayısı',blocks:'Blok',receptions:'Olumlu manşet',assists:'Asist',opponentErrors:'Rakip hatasından sayı',points:'Toplam sayı',errors:'Takım hatası'};
  $('#statSummary').innerHTML=s?fields.map(k=>'<div class="statbox"><span class="muted">'+labels[k]+'</span><strong>'+n(s[k])+'</strong></div>').join(''):'<div class="empty">Bu maçın takım istatistiklerini girdiğinde özet burada görünecek.</div>';
 }
-$('#adminLoginBtn').onclick=()=>$('#authPanel').classList.toggle('hidden');\n$('#loginForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$('#authError').textContent='Giriş yapılıyor...';const {data,error}=await sb.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error){$('#authError').textContent='Giriş başarısız: '+error.message;return}showApp(data.session);try{await loadRemote()}catch(err){setStatus('Veriler yüklenemedi: '+err.message,true);alert('Veritabanı kurulumu tamamlanmamış olabilir. supabase-setup.sql dosyasındaki SQL komutlarını Supabase SQL Editor içinde çalıştırın.');}};
+$('#adminLoginBtn').onclick=()=>$('#authPanel').classList.toggle('hidden');
+$('#loginForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$('#authError').textContent='Giriş yapılıyor...';const {data,error}=await sb.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error){$('#authError').textContent='Giriş başarısız: '+error.message;return}showApp(data.session);try{await loadRemote()}catch(err){setStatus('Veriler yüklenemedi: '+err.message,true);alert('Veritabanı kurulumu tamamlanmamış olabilir. supabase-setup.sql dosyasındaki SQL komutlarını Supabase SQL Editor içinde çalıştırın.');}};
 $('#logoutBtn').onclick=async()=>{await sb.auth.signOut();showApp(null);await loadRemote()};
 $('#toggleAdd').onclick=()=>$('#addPanel').classList.toggle('hidden');$('#cancelAdd').onclick=()=>$('#addPanel').classList.add('hidden');
 $('#matchForm').onsubmit=async e=>{e.preventDefault();const m=Object.fromEntries(new FormData(e.target).entries());m.id=crypto.randomUUID();db.matches.push(m);selected=m.id;e.target.reset();$('#addPanel').classList.add('hidden');await save()};
