@@ -4,94 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101f46">
-<title>Ankara Defterdarlığı Voleybol Turnuvası | Fikstür ve Puan Durumu</title>
+<title>Ankara Defterdarlığı Voleybol Turnuvası</title>
 <style>
-:root{font-family:Arial,system-ui,sans-serif;color:#17233f;background:#f3f4f6;--navy:#101f46;--red:#c91f35;--ink:#18223c;--muted:#6d7586;--line:#dce0e8;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#f6f7f9,#e9edf3);color:var(--ink)}
-.wrap{max-width:1180px;margin:auto;padding:22px 18px 50px}
+:root{font-family:Arial,system-ui,sans-serif;color:#18223c;background:#f2f4f7;--navy:#101f46;--red:#c91f35;--ink:#18223c;--muted:#727b8c;--line:#dce1e9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#f7f8fa,#e9edf3);color:var(--ink)}
+.wrap{max-width:1180px;margin:auto;padding:22px 18px 45px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .brand{font-size:13px;letter-spacing:2px;font-weight:900;color:var(--navy)}
-.nav{display:flex;gap:9px;flex-wrap:wrap}.nav a{color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:10px;font-weight:800;font-size:13px}
-.hero{position:relative;overflow:hidden;background:linear-gradient(118deg,#101f46 0 60%,#c91f35 60% 72%,#f5f6f8 72%);border-radius:22px;padding:30px;color:#fff;box-shadow:0 14px 34px #13234b20}
-.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff32;border-radius:50%;right:-65px;top:-105px;box-shadow:0 0 0 22px #ffffff0a,0 0 0 45px #ffffff08}
-.kicker{font-size:11px;letter-spacing:3px;font-weight:900;color:#f5c7cd}
-h1{font-size:clamp(28px,5vw,48px);line-height:1.02;margin:10px 0 8px;max-width:780px}
-.hero p{margin:0;color:#e4e8f1;line-height:1.6;max-width:760px;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
-.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 5px 16px #14203a08}
-.stat b{display:block;font-size:25px;color:var(--navy)}.stat span{color:var(--muted);font-size:12px;font-weight:700}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:21px 0 13px}.tabs a{border-radius:999px;padding:10px 15px;background:#fff;border:1px solid var(--line);color:var(--navy);font-weight:900;text-decoration:none;font-size:13px}
-.section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 7px 22px #1724470a;scroll-margin-top:14px}
-.sectionhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
-h2{font-size:23px;color:var(--navy);margin:0 0 5px}.sub{font-size:13px;color:var(--muted);line-height:1.55}
+.nav{display:flex;gap:9px;flex-wrap:wrap}.nav a{color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:10px;font-weight:800;font-size:13px;transition:.2s}.nav a:hover{border-color:var(--red);color:var(--red)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(112deg,#101f46 0%,#172e5e 68%,#c91f35 68%,#c91f35 100%);border-radius:22px;padding:27px 30px;color:#fff;box-shadow:0 14px 34px #13234b20}
+.hero:before{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff2c;border-radius:50%;right:4%;top:-165px;box-shadow:0 0 0 26px #ffffff09,0 0 0 54px #ffffff07}
+.kicker{font-size:11px;letter-spacing:3px;font-weight:900;color:#f3b9c2}
+h1{font-size:clamp(28px,5vw,45px);line-height:1.04;margin:9px 0 0;max-width:780px;position:relative}
+.section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px;margin:15px 0;box-shadow:0 7px 22px #1724470a;scroll-margin-top:14px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+h2{font-size:22px;color:var(--navy);margin:0}
+.headingtag{font-size:11px;font-weight:900;letter-spacing:.7px;color:#a82135;background:#fff0f2;border-radius:999px;padding:7px 11px}
 .filter{max-width:300px;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);font:inherit}
-.week{margin-top:18px}.weektitle{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:var(--navy);font-weight:900}.weektitle:after{content:"";height:1px;background:var(--line);flex:1}
+.week{margin-top:18px}.weektitle{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:var(--navy);font-size:14px;font-weight:900}.weektitle:after{content:"";height:1px;background:var(--line);flex:1}
 .fixtures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.fixture{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff;min-width:0}
+.fixture{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff;min-width:0;transition:.18s}
+.fixture:hover{border-color:#bdc8d9;box-shadow:0 5px 16px #14203a0b}
 .fixture.pending{background:#fafbfc;border-style:dashed}
 .fixturetop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .matchno{font-size:11px;font-weight:900;color:var(--red);letter-spacing:.5px}
 .when{font-size:11px;color:var(--muted);text-align:right}
 .teams{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:7px}
-.team{font-size:13px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
-.team:last-child{text-align:right}
+.team{font-size:13px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}.team:last-child{text-align:right}
 .vs{font-size:14px;font-weight:1000;color:var(--red);text-align:center;font-style:italic}
-.fixturefoot{border-top:1px solid #edf0f4;margin-top:12px;padding-top:9px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
-.tag{font-size:10px;color:#7b3340;background:#fff0f1;border-radius:20px;padding:5px 8px;font-weight:800;white-space:nowrap}
+.fixturefoot{border-top:1px solid #edf0f4;margin-top:12px;padding-top:9px;font-size:10px;color:#7b8494;display:flex;justify-content:flex-end}
+.tag{font-size:10px;color:#7b3340;background:#fff0f1;border-radius:20px;padding:5px 8px;font-weight:900;white-space:nowrap}
 .tag.pendingtag{color:#6c7484;background:#edf0f4}
 .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:720px}
+table{width:100%;border-collapse:collapse;min-width:650px}
 th{background:var(--navy);color:#fff;font-size:11px;letter-spacing:.4px;text-align:center;padding:13px 10px;white-space:nowrap}
 th:nth-child(2),td:nth-child(2){text-align:left}
 td{padding:12px 10px;text-align:center;border-bottom:1px solid #edf0f4;font-size:13px;white-space:nowrap}
 tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbfc}
-.rank{font-weight:1000;color:var(--navy);width:48px}
-.rank.top1{color:#fff;background:#1e8b54;border-radius:8px}
-.points{font-weight:1000;color:var(--red);font-size:15px}
+.rank{display:inline-grid;place-items:center;font-weight:1000;color:var(--navy);width:27px;height:27px;border-radius:8px}
+.rank.top1{color:#fff;background:#1e8b54}
+.points{font-weight:1000;color:var(--red);font-size:16px}
 .teamname{font-weight:800;color:var(--ink)}
-.rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
-.rule{background:#f2f4f8;border-radius:9px;padding:8px 10px;font-size:11px;color:#4e5870;font-weight:700}
-.notice{margin-top:13px;background:#fff8e9;border:1px solid #f0dfb5;border-radius:11px;padding:12px 14px;font-size:12px;line-height:1.6;color:#65532b}
-.note{font-size:11px;color:var(--muted);line-height:1.55;margin-top:14px}
-.footer{padding:18px 2px;color:#7b8494;font-size:11px}
+.footer{padding:18px 2px;color:#7b8494;font-size:11px;text-align:center}
 .empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
-@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fixtures{grid-template-columns:1fr}.hero{padding:24px 20px}.section{padding:15px}.sectionhead{align-items:stretch}}
+@media(max-width:720px){.fixtures{grid-template-columns:1fr}.hero{padding:23px 20px}.section{padding:14px}.sectionhead{align-items:stretch}.filter{max-width:none}}
 </style>
 </head>
 <body>
 <main class="wrap">
 <div class="top">
   <div class="brand">GİB · VOLEYBOL</div>
-  <nav class="nav"><a href="index.html">← Takım merkezi</a><a href="maclar.html">Maç arşivi</a><a href="kadro.html">Takım kadrosu</a></nav>
+  <nav class="nav"><a href="index.html">← Ana sayfa</a><a href="maclar.html">Maç arşivi</a><a href="kadro.html">Takım kadrosu</a></nav>
 </div>
-
 <header class="hero">
   <div class="kicker">ANKARA DEFTERDARLIĞI</div>
   <h1>Voleybol Turnuvası</h1>
-  <p>Fikstürü takip et, takımların puan durumunu ve turnuva ilerlemesini görüntüle. Her takım lig boyunca 8 karşılaşma yapar.</p>
 </header>
-
-<section class="stats" aria-label="Turnuva özeti">
-  <div class="stat"><b>9</b><span>TAKIM</span></div>
-  <div class="stat"><b>8</b><span>TAKIM BAŞINA MAÇ</span></div>
-  <div class="stat"><b>36</b><span>TOPLAM KARŞILAŞMA</span></div>
-  <div class="stat"><b>15 / 36</b><span>GÖRSELLERDE YAYINLANAN FİKSTÜR</span></div>
-</section>
-
-<nav class="tabs"><a href="#fikstur">📅 Fikstür</a><a href="#puan-durumu">🏆 Puan durumu</a></nav>
-
-<section class="section" id="fikstur">
-  <div class="sectionhead">
-    <div><h2>Turnuva fikstürü</h2><div class="sub">İlk 15 maçın tarih ve saatleri paylaşılan fikstür görsellerinden aktarılmıştır.</div></div>
-    <select class="filter" id="teamFilter" aria-label="Takıma göre filtrele"><option value="">Tüm takımlar</option></select>
-  </div>
-  <div id="fixtureList"></div>
-  <div class="notice"><strong>Fikstür notu:</strong> 16–36 numaralı karşılaşmalar, 9 takımın her biri diğer 8 takımla birer kez karşılaşacak şekilde eksik eşleşmelerden oluşturulmuştur. Bu maçların tarih ve saatleri gönderdiğin görsellerde yer almadığı için açıklanmadı olarak gösterilir; resmi program açıklandığında güncellenmelidir.</div>
-</section>
 
 <section class="section" id="puan-durumu">
   <div class="sectionhead">
-    <div><h2>2. hafta puan durumu</h2><div class="sub">Sıralama ve istatistikler paylaştığın puan durumu görselindeki değerlerle aynıdır.</div></div>
+    <h2>Puan durumu</h2>
+    <span class="headingtag">2. HAFTA</span>
   </div>
   <div class="tablewrap">
   <table>
@@ -99,19 +72,17 @@ tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafb
     <tbody id="standingRows"></tbody>
   </table>
   </div>
-  <div class="rules">
-    <span class="rule">2-0 Galibiyet: 3 Puan</span>
-    <span class="rule">2-1 Galibiyet: 2 Puan</span>
-    <span class="rule">2-1 Mağlubiyet: 1 Puan</span>
-    <span class="rule">2-0 Mağlubiyet: 0 Puan</span>
-  </div>
-  <div class="note">O: Oynanan maç · G: Galibiyet · M: Mağlubiyet · AS: Alınan set · VS: Verilen set · P: Puan.</div>
-  <div class="notice"><strong>Güncellik:</strong> Bu puan tablosu, gönderdiğin “2. Hafta Puan Durumu” görselindeki anlık tablodur. Sonraki karşılaşmaların sonuçları paylaşılmadığı için puanlar otomatik olarak ileri tarihe taşınmamıştır.</div>
 </section>
 
-<div class="footer">GİB Voleybol · Ankara Defterdarlığı Voleybol Turnuvası</div>
+<section class="section" id="fikstur">
+  <div class="sectionhead">
+    <h2>Fikstür</h2>
+    <select class="filter" id="teamFilter" aria-label="Takıma göre filtrele"><option value="">Tüm takımlar</option></select>
+  </div>
+  <div id="fixtureList"></div>
+</section>
+<div class="footer">GİB Voleybol · Ankara Defterdarlığı</div>
 </main>
-
 <script>
 const teams=[
 "Hukuk İşleri Müd.-Sincan VDM",
@@ -174,7 +145,7 @@ const standings=[
 ["İdari ve Mali İşler Müd.",2,0,2,0,4,0]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const trDate=s=>{if(!s)return "Tarih / saat açıklanacak";const [y,m,d]=s.split("-");return d+"."+m+"."+y;};
+const trDate=s=>{if(!s)return "Takvim açıklanacak";const [y,m,d]=s.split("-");return d+"."+m+"."+y;};
 const filter=document.getElementById("teamFilter");
 teams.forEach((t,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=t;filter.append(o);});
 function renderFixtures(){
@@ -182,13 +153,13 @@ function renderFixtures(){
  const data=matches.filter(m=>selected===""||m[3]===Number(selected)||m[4]===Number(selected));
  const groups=[1,2,3,4].map(w=>({week:w,items:data.filter(m=>m[5]===w)})).filter(g=>g.items.length);
  const root=document.getElementById("fixtureList");
- if(!data.length){root.innerHTML='<div class="empty">Bu takıma ait fikstür bulunamadı.</div>';return;}
+ if(!data.length){root.innerHTML='<div class="empty">Maç bulunamadı.</div>';return;}
  root.innerHTML=groups.map(g=>{
-  const title=g.week===4?"Kalan eşleşmeler · tarih bekleniyor":g.week+". hafta fikstürü";
+  const title=g.week===4?"Diğer karşılaşmalar":g.week+". hafta";
   return '<div class="week"><div class="weektitle">'+title+'</div><div class="fixtures">'+g.items.map(m=>{
    const pending=!m[1];
-   const when=pending?"Tarih / saat açıklanacak":trDate(m[1])+" · "+m[2];
-   return '<article class="fixture '+(pending?'pending':'')+'"><div class="fixturetop"><span class="matchno">'+m[0]+'. MAÇ</span><span class="when">'+when+'</span></div><div class="teams"><div class="team">'+esc(teams[m[3]])+'</div><div class="vs">VS</div><div class="team">'+esc(teams[m[4]])+'</div></div><div class="fixturefoot"><span>'+(pending?'Eşleşme taslağı':'Yayınlanan fikstür')+'</span><span class="tag '+(pending?'pendingtag':'')+'">'+(pending?'Program bekleniyor':'Fikstürde')+'</span></div></article>';
+   const when=pending?"Takvim açıklanacak":trDate(m[1])+" · "+m[2];
+   return '<article class="fixture '+(pending?'pending':'')+'"><div class="fixturetop"><span class="matchno">'+m[0]+'. MAÇ</span><span class="when">'+when+'</span></div><div class="teams"><div class="team">'+esc(teams[m[3]])+'</div><div class="vs">VS</div><div class="team">'+esc(teams[m[4]])+'</div></div>'+(pending?'<div class="fixturefoot"><span class="tag pendingtag">TARİH BEKLİYOR</span></div>':'')+'</article>';
   }).join('')+'</div></div>';
  }).join('');
 }
