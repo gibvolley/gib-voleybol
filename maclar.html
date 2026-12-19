@@ -6,7 +6,7 @@
 .wrap{max-width:1160px;margin:auto}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:1000;letter-spacing:2px;font-size:13px}
-.crest{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--red);color:var(--red);font-weight:1000;font-size:22px;box-shadow:0 3px 9px #111d3d16}
+.crest{width:52px;height:52px;display:block;flex:0 0 auto;filter:drop-shadow(0 3px 5px #111d3d16)}
 .nav{display:flex;gap:9px;flex-wrap:wrap}.nav a{color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:10px;font-weight:800;font-size:13px;transition:.2s}.nav a:hover{border-color:var(--red);color:var(--red)}
 .head,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 h1{margin:0 0 5px;font-size:clamp(24px,3vw,31px);color:var(--navy)}h2{font-size:19px;color:var(--navy);margin:0 0 12px}
@@ -39,7 +39,15 @@ th,td{text-align:left;padding:10px;border-bottom:1px solid #edf0f4;white-space:n
 #syncStatus{padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:11px}
 @media(max-width:700px){body{padding:13px 12px 28px}.panel{padding:14px}.head{align-items:flex-start}#appArea>.head{padding:15px}.head>.actions{width:100%}.head>.actions .btn{flex:1}.form{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}h1{font-size:23px}}
 </style></head><body><main class="wrap">
-<div class="topbar"><div class="brand"><span class="crest">Gİ</span><span>GİB · VOLEYBOL</span></div><nav class="nav"><a href="index.html">← Ana sayfa</a><a href="turnuva.html">Fikstür ve puan durumu</a><a href="kadro.html">Takım kadrosu</a></nav></div>
+<div class="topbar"><div class="brand"><svg class="crest" viewBox="0 0 100 100" role="img" aria-label="Ankara Defterdarlığı amblemi">
+  <circle cx="50" cy="50" r="46" fill="#fff" stroke="#c51f35" stroke-width="5"/>
+  <circle cx="50" cy="50" r="37" fill="none" stroke="#c51f35" stroke-width="1.4"/>
+  <defs><path id="crestArc" d="M 13 51 A 37 37 0 0 1 87 51"/></defs>
+  <text fill="#a7192e" font-family="Arial,sans-serif" font-size="8.2" font-weight="800" letter-spacing=".65">
+    <textPath href="#crestArc" startOffset="50%" text-anchor="middle">ANKARA DEFTERDARLIĞI</textPath>
+  </text>
+  <text x="50" y="72" text-anchor="middle" fill="#bd1e32" font-family="Georgia,serif" font-size="43" font-weight="bold" font-style="italic">Gİ</text>
+</svg><span>GİB · VOLEYBOL</span></div><nav class="nav"><a href="index.html">← Ana sayfa</a><a href="turnuva.html">Fikstür ve puan durumu</a><a href="kadro.html">Takım kadrosu</a></nav></div>
 <section class="panel hidden" id="authPanel"><h2>Yönetici girişi</h2><p class="muted">Maç eklemek ve düzenlemek için yönetici hesabınla giriş yap.</p><form id="loginForm" class="form"><div><label>E-posta</label><input name="email" type="email" autocomplete="username" required></div><div><label>Şifre</label><input name="password" type="password" autocomplete="current-password" required></div><div style="align-self:end"><button class="btn">Giriş yap</button></div></form><p class="muted" id="authError" role="status"></p></section>
 <div id="appArea" class="hidden">
 <div class="head"><div><h1>Maçlar ve takım istatistikleri</h1><div class="muted">Maç seçerek skorunu, videosunu ve set bazında takım performansını görüntüle.</div></div><div class="actions"><button class="btn light" id="adminLoginBtn">Yönetici girişi</button><button class="btn hidden" id="toggleAdd">+ Maç ekle</button><button class="btn light hidden" id="logoutBtn">Çıkış yap</button></div></div>
