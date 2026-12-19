@@ -9,7 +9,7 @@
 *{box-sizing:border-box}html{min-height:100%;background:#f2f4f7}body{margin:0;min-height:100vh;padding:24px 18px 38px;background:linear-gradient(145deg,#f7f8fa,#e9edf3)}
 .topbar{max-width:1160px;margin:0 auto 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:1000;letter-spacing:2px;font-size:13px}
-.crest{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--red);color:var(--red);font-weight:1000;font-size:22px;box-shadow:0 3px 9px #111d3d16}
+.crest{width:52px;height:52px;display:block;flex:0 0 auto;filter:drop-shadow(0 3px 5px #111d3d16)}
 .nav{display:flex;gap:9px;flex-wrap:wrap}.nav a{color:var(--navy)!important;text-decoration:none!important;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:10px;font-weight:800;font-size:13px;transition:.2s}.nav a:hover{border-color:var(--red);color:var(--red)!important}
 .app{max-width:1160px;margin:auto;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
 header,.toolbar,.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -44,7 +44,15 @@ input{font-size:16px}
 </head>
 <body>
 <main class="app">
-  <div class="topbar"><div class="brand"><span class="crest">Gİ</span><span>GİB · VOLEYBOL</span></div><nav class="nav"><a href="index.html">← Ana sayfa</a><a href="turnuva.html">Fikstür ve puan durumu</a><a href="maclar.html">Maçlar ve istatistikler →</a></nav></div>
+  <div class="topbar"><div class="brand"><svg class="crest" viewBox="0 0 100 100" role="img" aria-label="Ankara Defterdarlığı amblemi">
+  <circle cx="50" cy="50" r="46" fill="#fff" stroke="#c51f35" stroke-width="5"/>
+  <circle cx="50" cy="50" r="37" fill="none" stroke="#c51f35" stroke-width="1.4"/>
+  <defs><path id="crestArc" d="M 13 51 A 37 37 0 0 1 87 51"/></defs>
+  <text fill="#a7192e" font-family="Arial,sans-serif" font-size="8.2" font-weight="800" letter-spacing=".65">
+    <textPath href="#crestArc" startOffset="50%" text-anchor="middle">ANKARA DEFTERDARLIĞI</textPath>
+  </text>
+  <text x="50" y="72" text-anchor="middle" fill="#bd1e32" font-family="Georgia,serif" font-size="43" font-weight="bold" font-style="italic">Gİ</text>
+</svg><span>GİB · VOLEYBOL</span></div><nav class="nav"><a href="index.html">← Ana sayfa</a><a href="turnuva.html">Fikstür ve puan durumu</a><a href="maclar.html">Maçlar ve istatistikler →</a></nav></div>
   <header>
     <div><h1>Voleybol kadrosu</h1><div class="subtle">4–2 diziliş · 6 saha oyuncusu</div></div>
     <div class="toolbar">
