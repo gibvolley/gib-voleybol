@@ -1,12 +1,90 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10251f"><title>GİB Voleybol | Takım Merkezi</title>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f46">
+<title>GİB Voleybol | Takım Merkezi</title>
 <style>
-:root{font-family:system-ui,-apple-system,Arial,sans-serif;color:#f4f7f5;background:#101c1a}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#285744 0%,transparent 42%),linear-gradient(145deg,#101c1a,#172b26)}.wrap{max-width:1050px;margin:auto;padding:26px 18px 40px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:3px;color:#e8bd68}.pill{border:1px solid #476859;color:#c2d4ca;border-radius:30px;padding:7px 12px;font-size:12px}.hero{padding:65px 0 35px}.eyebrow{color:#e8bd68;font-size:12px;font-weight:800;letter-spacing:3px}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.02;margin:13px 0}.hero p{color:#b6c9bf;max-width:620px;line-height:1.7;font-size:16px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{display:flex;flex-direction:column;min-height:260px;padding:25px;border:1px solid #3a594a;border-radius:20px;background:linear-gradient(150deg,#213d31,#182d26);text-decoration:none;color:inherit;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#e8bd68}.icon{font-size:38px}.card h2{font-size:25px;margin:17px 0 7px}.card p{color:#b6c9bf;line-height:1.6;margin:0}.go{margin-top:auto;padding-top:22px;color:#e8bd68;font-weight:800}.foot{margin-top:30px;color:#7f9a8c;font-size:12px}@media(max-width:620px){.wrap{padding:20px 14px}.hero{padding:50px 0 28px}.cards{grid-template-columns:1fr}.card{min-height:220px;padding:21px}.pill{font-size:11px}}
-</style></head><body><main class="wrap">
-<div class="top"><div class="brand">GİB · VOLEYBOL</div><div class="pill">TAKIM MERKEZİ</div></div>
-<section class="hero"><div class="eyebrow">BİRLİKTE DAHA GÜÇLÜ</div><h1>Takımımızın<br>merkezi.</h1><p>Kadro düzenini görüntüle, maçlarımızı arşivle, videoları izle ve oyuncu performanslarını takip et.</p></section>
+:root{font-family:Arial,system-ui,sans-serif;color:#18223c;background:#f2f4f7;--navy:#101f46;--red:#c91f35;--ink:#18223c;--muted:#70798b;--line:#dce1e9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#f7f8fa,#e9edf3)}
+.wrap{max-width:1160px;margin:auto;padding:24px 18px 42px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:1000;letter-spacing:2px;font-size:13px}
+.crest{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--red);color:var(--red);font-weight:1000;font-size:22px;box-shadow:0 3px 9px #111d3d16}
+.pill{border:1px solid #d9dfe9;color:#5c6678;background:#fff;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:900;letter-spacing:1px}
+.hero{position:relative;overflow:hidden;margin-top:19px;min-height:310px;border-radius:25px;padding:38px;background:linear-gradient(112deg,#101f46 0%,#172e5e 68%,#c91f35 68%,#c91f35 100%);color:#fff;box-shadow:0 16px 38px #14244b20}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff2a;border-radius:50%;pointer-events:none}
+.hero:before{width:360px;height:360px;right:2%;top:-185px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}
+.hero:after{width:180px;height:180px;right:10%;bottom:-125px;box-shadow:0 0 0 18px #ffffff0a}
+.heroContent{position:relative;z-index:1;max-width:680px}
+.eyebrow{color:#f4b7c1;font-size:11px;font-weight:900;letter-spacing:3px}
+.hero h1{font-size:clamp(39px,7vw,76px);line-height:.98;margin:15px 0 14px;letter-spacing:-2px}
+.hero h1 span{color:#ff6678}
+.hero p{color:#e1e6f0;max-width:560px;line-height:1.7;font-size:15px;margin:0}
+.heroLinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.heroLinks a{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:900}
+.primary{background:#fff;color:var(--navy)}.secondary{border:1px solid #ffffff70;color:#fff;background:#ffffff0c}
+.sectionTitle{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:28px 2px 13px}
+.sectionTitle h2{margin:0;color:var(--navy);font-size:20px}.sectionTitle span{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{position:relative;display:flex;flex-direction:column;min-height:245px;padding:22px;border:1px solid var(--line);border-radius:19px;background:#fff;text-decoration:none;color:inherit;overflow:hidden;box-shadow:0 7px 22px #17244709;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,var(--navy) 0 72%,var(--red) 72%)}
+.card:hover{transform:translateY(-5px);border-color:#c2cada;box-shadow:0 15px 30px #17244718}
+.cardHead{display:flex;align-items:center;justify-content:space-between}
+.icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:#f0f3f8;font-size:30px}
+.number{font-size:11px;letter-spacing:1px;color:#a7afbc;font-weight:900}
+.card h3{font-size:21px;color:var(--navy);margin:19px 0 7px}
+.card p{color:var(--muted);line-height:1.6;font-size:13px;margin:0}
+.go{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:22px;color:var(--red);font-size:12px;font-weight:1000}
+.arrow{width:29px;height:29px;border-radius:50%;background:#fff0f2;display:grid;place-items:center;font-size:16px}
+.footer{margin-top:27px;padding:17px 2px;border-top:1px solid #dce1e9;color:#858d9c;font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card:last-child{grid-column:1/-1;min-height:210px}}
+@media(max-width:560px){.wrap{padding:16px 13px 30px}.hero{padding:27px 21px;min-height:300px}.hero h1{font-size:47px}.hero:before{right:-140px}.cards{grid-template-columns:1fr}.card:last-child{grid-column:auto}.card{min-height:215px}.sectionTitle{align-items:center}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top">
+  <div class="brand"><span class="crest">Gİ</span><span>GİB · VOLEYBOL</span></div>
+  <div class="pill">TAKIM MERKEZİ</div>
+</div>
+
+<header class="hero">
+  <div class="heroContent">
+    <div class="eyebrow">BİRLİKTE DAHA GÜÇLÜ</div>
+    <h1>Sahada<br><span>birlikte.</span></h1>
+    <p>Takım kadromuz, maç arşivimiz ve Ankara Defterdarlığı Voleybol Turnuvası'nın fikstür ve puan durumu tek yerde.</p>
+    <div class="heroLinks">
+      <a class="primary" href="turnuva.html">🏆 Turnuvayı görüntüle</a>
+      <a class="secondary" href="kadro.html">Takım kadrosu →</a>
+    </div>
+  </div>
+</header>
+
+<div class="sectionTitle"><h2>Takım alanları</h2><span>GİB VOLEYBOL</span></div>
 <section class="cards">
-<a class="card" href="kadro.html"><div class="icon">🏐</div><h2>Takım Kadrosu</h2><p>Sahadaki altılı, pozisyonlar, forma numaraları ve yedek oyuncular.</p><div class="go">Kadroya git →</div></a>
-<a class="card" href="maclar.html"><div class="icon">📊</div><h2>Maçlar ve İstatistikler</h2><p>Maç seç, video kaydını izle, set skorlarını ve oyuncu istatistiklerini incele.</p><div class="go">Maç merkezine git →</div></a>
-<a class="card" href="turnuva.html"><div class="icon">🏆</div><h2>Turnuva Fikstürü ve Puan Durumu</h2><p>Ankara Defterdarlığı turnuva fikstürü, 9 takımın puan tablosu ve kalan karşılaşmalar.</p><div class="go">Turnuva sayfasına git →</div></a>
-</section><div class="foot">GİB Voleybol · Takım portalı</div></main></body></html>
+  <a class="card" href="turnuva.html">
+    <div class="cardHead"><div class="icon">🏆</div><span class="number">01</span></div>
+    <h3>Fikstür ve Puan Durumu</h3>
+    <p>Turnuva maçlarını, takım sıralamasını ve puan tablosunu takip et.</p>
+    <div class="go"><span>Turnuva sayfasına git</span><span class="arrow">↗</span></div>
+  </a>
+  <a class="card" href="kadro.html">
+    <div class="cardHead"><div class="icon">🏐</div><span class="number">02</span></div>
+    <h3>Takım Kadrosu</h3>
+    <p>Sahadaki altılıyı, pozisyonları, forma numaralarını ve yedekleri görüntüle.</p>
+    <div class="go"><span>Kadroya git</span><span class="arrow">↗</span></div>
+  </a>
+  <a class="card" href="maclar.html">
+    <div class="cardHead"><div class="icon">📊</div><span class="number">03</span></div>
+    <h3>Maçlar ve İstatistikler</h3>
+    <p>Maç sonuçlarını, set skorlarını, video kayıtlarını ve takım performansını incele.</p>
+    <div class="go"><span>Maç merkezine git</span><span class="arrow">↗</span></div>
+  </a>
+</section>
+
+<footer class="footer"><span>GİB Voleybol · Takım portalı</span><span>Ankara Defterdarlığı</span></footer>
+</main>
+</body>
+</html>
