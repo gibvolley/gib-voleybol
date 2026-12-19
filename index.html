@@ -11,7 +11,7 @@
 .wrap{max-width:1160px;margin:auto;padding:24px 18px 42px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:1000;letter-spacing:2px;font-size:13px}
-.crest{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--red);color:var(--red);font-weight:1000;font-size:22px;box-shadow:0 3px 9px #111d3d16}
+.crest{width:52px;height:52px;display:block;flex:0 0 auto;filter:drop-shadow(0 3px 5px #111d3d16)}
 .pill{border:1px solid #d9dfe9;color:#5c6678;background:#fff;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:900;letter-spacing:1px}
 .hero{position:relative;overflow:hidden;margin-top:19px;min-height:310px;border-radius:25px;padding:38px;background:linear-gradient(112deg,#101f46 0%,#172e5e 68%,#c91f35 68%,#c91f35 100%);color:#fff;box-shadow:0 16px 38px #14244b20}
 .hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff2a;border-radius:50%;pointer-events:none}
@@ -46,7 +46,15 @@
 <body>
 <main class="wrap">
 <div class="top">
-  <div class="brand"><span class="crest">Gİ</span><span>GİB · VOLEYBOL</span></div>
+  <div class="brand"><svg class="crest" viewBox="0 0 100 100" role="img" aria-label="Ankara Defterdarlığı amblemi">
+  <circle cx="50" cy="50" r="46" fill="#fff" stroke="#c51f35" stroke-width="5"/>
+  <circle cx="50" cy="50" r="37" fill="none" stroke="#c51f35" stroke-width="1.4"/>
+  <defs><path id="crestArc" d="M 13 51 A 37 37 0 0 1 87 51"/></defs>
+  <text fill="#a7192e" font-family="Arial,sans-serif" font-size="8.2" font-weight="800" letter-spacing=".65">
+    <textPath href="#crestArc" startOffset="50%" text-anchor="middle">ANKARA DEFTERDARLIĞI</textPath>
+  </text>
+  <text x="50" y="72" text-anchor="middle" fill="#bd1e32" font-family="Georgia,serif" font-size="43" font-weight="bold" font-style="italic">Gİ</text>
+</svg><span>GİB · VOLEYBOL</span></div>
   <div class="pill">TAKIM MERKEZİ</div>
 </div>
 
