@@ -47,6 +47,27 @@ tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafb
 .teamname{font-weight:800;color:var(--ink)}
 .footer{padding:18px 2px;color:#7b8494;font-size:11px;text-align:center}
 .empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+
+.formline{display:flex;justify-content:center;align-items:center;gap:4px}
+.form-chip{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-size:10px;font-weight:1000}
+.form-chip.win{background:#e8f6ee;color:#16804b}
+.form-chip.loss{background:#fff0f1;color:#bc2a40}
+.form-chip.empty{background:#f0f2f5;color:#9aa2af}
+#standingRows td:last-child{min-width:112px}
+.prob-intro{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 14px}
+.prob-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.prob-card{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff;min-width:0}
+.prob-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.prob-rank{font-size:12px;font-weight:900;color:var(--navy)}
+.prob-value{font-size:16px;font-weight:1000;color:var(--red)}
+.prob-track{height:7px;background:#edf0f5;border-radius:99px;overflow:hidden}
+.prob-fill{height:100%;background:linear-gradient(90deg,#152f60,#ce2941);border-radius:99px}
+.prob-note{font-size:11px;color:#747e8e;line-height:1.6;margin-top:13px}
+.prob-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.prob-summary div{background:#f3f5f8;border-radius:10px;padding:10px}
+.prob-summary b{display:block;color:var(--navy);font-size:17px}.prob-summary span{color:var(--muted);font-size:10px;font-weight:800}
+@media(max-width:760px){.prob-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.prob-summary{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.prob-grid{grid-template-columns:1fr}.prob-summary{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.fixtures{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.fixtures{grid-template-columns:1fr}.hero{padding:23px 20px}.section{padding:14px}.sectionhead{align-items:stretch}.filter{max-width:none}.fixture{padding:9px 10px}.team{font-size:11.5px}.matchno,.when{font-size:10px}.fixturefoot{font-size:9px}}
 </style>
 </head>
@@ -68,10 +89,24 @@ tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafb
   </div>
   <div class="tablewrap">
   <table>
-    <thead><tr><th>SIRA</th><th>TAKIM</th><th>O</th><th>G</th><th>M</th><th>AS</th><th>VS</th><th>P</th></tr></thead>
+    <thead><tr><th>SIRA</th><th>TAKIM</th><th>O</th><th>G</th><th>M</th><th>AS</th><th>VS</th><th>P</th><th>SON 3 MAÇ</th></tr></thead>
     <tbody id="standingRows"></tbody>
   </table>
   </div>
+  <section class="section" id="gib-olasilik" style="margin:16px 0 0;background:#fbfcfe">
+    <div class="sectionhead">
+      <h2>Gelir İdaresi Başkanlığı · sıralama olasılıkları</h2>
+      <span class="headingtag">MODEL TAHMİNİ</span>
+    </div>
+    <p class="prob-intro">Mevcut 1 puan ve 1–4 set durumu başlangıç alınarak, kalan 27 karşılaşma için 500.000 olası turnuva senaryosu simüle edildi. Aşağıdaki yüzdeler GİB'in ligi ilgili sırada bitirme tahminidir.</p>
+    <div class="prob-grid" id="positionProbabilities"></div>
+    <div class="prob-summary">
+      <div><b>34,1%</b><span>İLK 6 SIRA</span></div>
+      <div><b>5,5%</b><span>İLK 3 SIRA</span></div>
+      <div><b>46,9%</b><span>8. VEYA 9. SIRA</span></div>
+    </div>
+    <p class="prob-note">Veri kesimi: 17.12.2026 tarihli son doğrulanmış puan tablosu ve 1–9 numaralı maç sonuçları. 10. maçın (18.12.2026) sonucu henüz paylaşılmadığı için sonuçlanmamış kabul edildi; 10–36 arasındaki 27 maç simülasyona dahil edildi. Takım güçleri mevcut maç başına puan ve set farkından türetildi, yalnızca iki maçlık örneklem nedeniyle ortalamaya doğru yumuşatıldı. Eşit puanlarda set farkı ve ardından alınan set esas alındı. Bu oranlar resmi olasılık veya garanti değil, mevcut sınırlı veriye dayalı senaryo tahminidir.</p>
+  </section>
 </section>
 
 <section class="section" id="fikstur">
@@ -144,6 +179,18 @@ const standings=[
 ["Gelir İdaresi Başkanlığı",2,0,2,1,4,1],
 ["İdari ve Mali İşler Müd.",2,0,2,0,4,0]
 ];
+const formByTeam=[
+ ["M","M"], // Hukuk İşleri
+ ["G","G"], // Ankara Kurumlar
+ ["M","G"], // KDV-ÖTV
+ ["G","G"], // Personel
+ ["G","G"], // Doğanbey
+ ["M","M"], // İdari ve Mali İşler
+ ["G","M"], // Eğitim Merkezi
+ ["M","M"], // Gelir İdaresi
+ ["M","G"]  // İhtisas
+];
+const gibPositionProbabilities=[0.6,1.6,3.3,5.6,9.1,13.9,19.0,23.3,23.6];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const trDate=s=>{if(!s)return "Takvim açıklanacak";const [y,m,d]=s.split("-");return d+"."+m+"."+y;};
 const filter=document.getElementById("teamFilter");
@@ -169,7 +216,13 @@ function renderFixtures(){
  }).join('');
 }
 function renderStandings(){
- document.getElementById("standingRows").innerHTML=standings.map((s,i)=>'<tr><td><span class="rank '+(i===0?'top1':'')+'">'+(i+1)+'</span></td><td><span class="teamname">'+esc(s[0])+'</span></td><td>'+s[1]+'</td><td>'+s[2]+'</td><td>'+s[3]+'</td><td>'+s[4]+'</td><td>'+s[5]+'</td><td class="points">'+s[6]+'</td></tr>').join('');
+ document.getElementById("standingRows").innerHTML=standings.map((s,i)=>{
+  const teamIndex=teams.indexOf(s[0]);
+  const form=(formByTeam[teamIndex]||[]).concat(["—"]).slice(0,3);
+  const chips=form.map(v=>'<span class="form-chip '+(v==="G"?"win":v==="M"?"loss":"empty")+'" title="'+(v==="G"?"Galibiyet":v==="M"?"Mağlubiyet":"Henüz üçüncü doğrulanmış sonuç yok")+'">'+v+'</span>').join("");
+  return '<tr><td><span class="rank '+(i===0?'top1':'')+'">'+(i+1)+'</span></td><td><span class="teamname">'+esc(s[0])+'</span></td><td>'+s[1]+'</td><td>'+s[2]+'</td><td>'+s[3]+'</td><td>'+s[4]+'</td><td>'+s[5]+'</td><td class="points">'+s[6]+'</td><td><div class="formline">'+chips+'</div></td></tr>';
+ }).join('');
+ document.getElementById("positionProbabilities").innerHTML=gibPositionProbabilities.map((p,i)=>'<div class="prob-card"><div class="prob-top"><span class="prob-rank">'+(i+1)+'. sıra</span><span class="prob-value">'+p.toFixed(1).replace(".",",")+'%</span></div><div class="prob-track"><div class="prob-fill" style="width:'+p+'%"></div></div></div>').join('');
 }
 filter.addEventListener("change",renderFixtures);
 renderFixtures();renderStandings();
