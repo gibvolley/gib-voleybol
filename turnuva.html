@@ -21,18 +21,18 @@ h1{font-size:clamp(28px,5vw,45px);line-height:1.04;margin:9px 0 0;max-width:780p
 h2{font-size:22px;color:var(--navy);margin:0}
 .headingtag{font-size:11px;font-weight:900;letter-spacing:.7px;color:#a82135;background:#fff0f2;border-radius:999px;padding:7px 11px}
 .filter{max-width:300px;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);font:inherit}
-.week{margin-top:18px}.weektitle{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:var(--navy);font-size:14px;font-weight:900}.weektitle:after{content:"";height:1px;background:var(--line);flex:1}
-.fixtures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.fixture{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff;min-width:0;transition:.18s}
+.week{margin-top:13px}.weektitle{display:flex;align-items:center;gap:9px;margin:0 0 7px;color:var(--navy);font-size:12px;font-weight:900}.weektitle:after{content:"";height:1px;background:var(--line);flex:1}
+.fixtures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.fixture{border:1px solid var(--line);border-radius:10px;padding:8px 9px;background:#fff;min-width:0;transition:.18s}
 .fixture:hover{border-color:#bdc8d9;box-shadow:0 5px 16px #14203a0b}
 .fixture.pending{background:#fafbfc;border-style:dashed}
-.fixturetop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.matchno{font-size:11px;font-weight:900;color:var(--red);letter-spacing:.5px}
-.when{font-size:11px;color:var(--muted);text-align:right}
-.teams{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:7px}
-.team{font-size:13px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}.team:last-child{text-align:right}
-.vs{font-size:14px;font-weight:1000;color:var(--red);text-align:center;font-style:italic}
-.fixturefoot{border-top:1px solid #edf0f4;margin-top:12px;padding-top:9px;font-size:10px;color:#7b8494;display:flex;justify-content:flex-end}
+.fixturetop{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:7px}
+.matchno{font-size:9px;font-weight:900;color:var(--red);letter-spacing:.3px}
+.when{font-size:9px;color:var(--muted);text-align:right}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) 43px minmax(0,1fr);align-items:center;gap:5px}
+.team{font-size:10.5px;font-weight:900;line-height:1.15;overflow-wrap:anywhere}.team:last-child{text-align:right}.team.winner{color:#15804b}
+.vs{font-size:11px;font-weight:1000;color:var(--red);text-align:center;font-style:italic}.scorebox{display:grid;place-items:center;min-height:29px;padding:3px 4px;background:var(--navy);color:#fff;border-radius:7px;font-size:12px;font-weight:1000;white-space:nowrap}.scorebox.pending{background:#eef1f5;color:#6c7484;font-size:10px}
+.fixturefoot{border-top:1px solid #edf0f4;margin-top:6px;padding-top:5px;font-size:8px;color:#7b8494;display:flex;justify-content:flex-end;letter-spacing:.45px;font-weight:800}
 .tag{font-size:10px;color:#7b3340;background:#fff0f1;border-radius:20px;padding:5px 8px;font-weight:900;white-space:nowrap}
 .tag.pendingtag{color:#6c7484;background:#edf0f4}
 .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
@@ -47,7 +47,7 @@ tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafb
 .teamname{font-weight:800;color:var(--ink)}
 .footer{padding:18px 2px;color:#7b8494;font-size:11px;text-align:center}
 .empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
-@media(max-width:720px){.fixtures{grid-template-columns:1fr}.hero{padding:23px 20px}.section{padding:14px}.sectionhead{align-items:stretch}.filter{max-width:none}}
+@media(max-width:900px){.fixtures{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.fixtures{grid-template-columns:1fr}.hero{padding:23px 20px}.section{padding:14px}.sectionhead{align-items:stretch}.filter{max-width:none}.fixture{padding:9px 10px}.team{font-size:11.5px}.matchno,.when{font-size:10px}.fixturefoot{font-size:9px}}
 </style>
 </head>
 <body>
@@ -96,42 +96,42 @@ const teams=[
 "İhtisas VDM"
 ];
 const matches=[
-[1,"2026-12-07","12:00",0,1,1],
-[2,"2026-12-08","12:00",2,3,1],
-[3,"2026-12-09","12:00",4,5,1],
-[4,"2026-12-10","12:00",6,7,1],
-[5,"2026-12-11","11:15",5,2,1],
-[6,"2026-12-14","12:00",3,8,2],
-[7,"2026-12-15","12:00",1,6,2],
-[8,"2026-12-16","12:00",0,4,2],
-[9,"2026-12-17","12:00",8,7,2],
-[10,"2026-12-18","11:15",3,5,2],
-[11,"2026-12-21","12:00",2,0,3],
-[12,"2026-12-22","12:00",6,4,3],
-[13,"2026-12-23","12:00",5,8,3],
-[14,"2026-12-24","12:00",1,7,3],
-[15,"2026-12-25","11:15",0,3,3],
-[16,null,null,0,5,4],
-[17,null,null,0,6,4],
-[18,null,null,0,7,4],
-[19,null,null,0,8,4],
-[20,null,null,1,2,4],
-[21,null,null,1,3,4],
-[22,null,null,1,4,4],
-[23,null,null,1,5,4],
-[24,null,null,1,8,4],
-[25,null,null,2,4,4],
-[26,null,null,2,6,4],
-[27,null,null,2,7,4],
-[28,null,null,2,8,4],
-[29,null,null,3,4,4],
-[30,null,null,3,6,4],
-[31,null,null,3,7,4],
-[32,null,null,4,7,4],
-[33,null,null,4,8,4],
-[34,null,null,5,6,4],
-[35,null,null,5,7,4],
-[36,null,null,6,8,4]
+[1,"2026-12-07","12:00",0,1,1,"0-2"],
+[2,"2026-12-08","12:00",2,3,1,"1-2"],
+[3,"2026-12-09","12:00",4,5,1,"2-0"],
+[4,"2026-12-10","12:00",6,7,1,"2-0"],
+[5,"2026-12-11","11:15",5,2,1,"0-2"],
+[6,"2026-12-14","12:00",3,8,2,"2-0"],
+[7,"2026-12-15","12:00",1,6,2,"2-0"],
+[8,"2026-12-16","12:00",0,4,2,"1-2"],
+[9,"2026-12-17","12:00",8,7,2,"2-1"],
+[10,"2026-12-18","11:15",3,5,2,null],
+[11,"2026-12-21","12:00",2,0,3,null],
+[12,"2026-12-22","12:00",6,4,3,null],
+[13,"2026-12-23","12:00",5,8,3,null],
+[14,"2026-12-24","12:00",1,7,3,null],
+[15,"2026-12-25","11:15",0,3,3,null],
+[16,null,null,0,5,4,null],
+[17,null,null,0,6,4,null],
+[18,null,null,0,7,4,null],
+[19,null,null,0,8,4,null],
+[20,null,null,1,2,4,null],
+[21,null,null,1,3,4,null],
+[22,null,null,1,4,4,null],
+[23,null,null,1,5,4,null],
+[24,null,null,1,8,4,null],
+[25,null,null,2,4,4,null],
+[26,null,null,2,6,4,null],
+[27,null,null,2,7,4,null],
+[28,null,null,2,8,4,null],
+[29,null,null,3,4,4,null],
+[30,null,null,3,6,4,null],
+[31,null,null,3,7,4,null],
+[32,null,null,4,7,4,null],
+[33,null,null,4,8,4,null],
+[34,null,null,5,6,4,null],
+[35,null,null,5,7,4,null],
+[36,null,null,6,8,4,null]
 ];
 const standings=[
 ["Ankara Kurumlar VDM",2,2,0,4,0,6],
@@ -157,9 +157,14 @@ function renderFixtures(){
  root.innerHTML=groups.map(g=>{
   const title=g.week===4?"Diğer karşılaşmalar":g.week+". hafta";
   return '<div class="week"><div class="weektitle">'+title+'</div><div class="fixtures">'+g.items.map(m=>{
-   const pending=!m[1];
-   const when=pending?"Takvim açıklanacak":trDate(m[1])+" · "+m[2];
-   return '<article class="fixture '+(pending?'pending':'')+'"><div class="fixturetop"><span class="matchno">'+m[0]+'. MAÇ</span><span class="when">'+when+'</span></div><div class="teams"><div class="team">'+esc(teams[m[3]])+'</div><div class="vs">VS</div><div class="team">'+esc(teams[m[4]])+'</div></div>'+(pending?'<div class="fixturefoot"><span class="tag pendingtag">TARİH BEKLİYOR</span></div>':'')+'</article>';
+   const noDate=!m[1],hasResult=!!m[6];
+   const when=noDate?"Takvim açıklanacak":trDate(m[1])+" · "+m[2];
+   const [leftSets,rightSets]=hasResult?m[6].split("-").map(Number):[null,null];
+   const leftClass=hasResult&&leftSets>rightSets?"winner":"";
+   const rightClass=hasResult&&rightSets>leftSets?"winner":"";
+   const center=hasResult?m[6].replace("-","–"):(noDate?"VS":"—");
+   const foot=hasResult?"SET SONUCU":noDate?"TARİH BEKLİYOR":"SONUÇ BİLGİSİ YOK";
+   return '<article class="fixture '+(noDate?'pending':'')+'"><div class="fixturetop"><span class="matchno">'+m[0]+'. MAÇ</span><span class="when">'+when+'</span></div><div class="teams"><div class="team '+leftClass+'">'+esc(teams[m[3]])+'</div><div class="scorebox '+(!hasResult?'pending':'')+'">'+center+'</div><div class="team '+rightClass+'">'+esc(teams[m[4]])+'</div></div><div class="fixturefoot">'+foot+'</div></article>';
   }).join('')+'</div></div>';
  }).join('');
 }
