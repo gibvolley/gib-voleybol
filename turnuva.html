@@ -51,6 +51,7 @@ tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafb
 .formline{display:flex;justify-content:center;align-items:center;gap:4px}
 .form-chip{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-size:10px;font-weight:1000}
 .form-chip.win{background:#e8f6ee;color:#16804b}
+.form-chip.onepoint{background:#fff1dc;color:#c77712}
 .form-chip.loss{background:#fff0f1;color:#bc2a40}
 .form-chip.empty{background:#f0f2f5;color:#9aa2af}
 #standingRows td:last-child{min-width:112px}
@@ -93,7 +94,7 @@ tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafb
     <tbody id="standingRows"></tbody>
   </table>
   </div>
-  <p class="prob-note">Son 3 maç sütunu: G = galibiyet, M = mağlubiyet, — = henüz doğrulanmış üçüncü maç sonucu yok.</p>
+  <p class="prob-note">Son 3 maç: <strong style="color:#16804b">✓</strong> Galibiyet (2–3 puan) · <strong style="color:#c77712">–</strong> 1 puanlık mağlubiyet (2–1) · <strong style="color:#bc2a40">×</strong> Puan alınamayan mağlubiyet (2–0). Henüz oynanmamış üçüncü maç boş gösterilir.</p>
   <section class="section" id="gib-olasilik" style="margin:16px 0 0;background:#fbfcfe">
     <div class="sectionhead">
       <h2>Gelir İdaresi Başkanlığı · sıralama olasılıkları</h2>
@@ -181,15 +182,15 @@ const standings=[
 ["İdari ve Mali İşler Müd.",2,0,2,0,4,0]
 ];
 const formByTeam=[
- ["M","M"], // Hukuk İşleri
- ["G","G"], // Ankara Kurumlar
- ["M","G"], // KDV-ÖTV
- ["G","G"], // Personel
- ["G","G"], // Doğanbey
- ["M","M"], // İdari ve Mali İşler
- ["G","M"], // Eğitim Merkezi
- ["M","M"], // Gelir İdaresi
- ["M","G"]  // İhtisas
+ ["L","P1"], // Hukuk İşleri: 0 puan, ardından 1 puan
+ ["W","W"],  // Ankara Kurumlar
+ ["P1","W"], // KDV-ÖTV
+ ["W","W"],  // Personel
+ ["W","W"],  // Doğanbey
+ ["L","L"],  // İdari ve Mali İşler
+ ["W","L"],  // Eğitim Merkezi
+ ["L","P1"], // Gelir İdaresi Başkanlığı
+ ["L","W"]   // İhtisas
 ];
 const gibPositionProbabilities=[0.6,1.6,3.3,5.6,9.1,13.9,19.0,23.3,23.6];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -220,7 +221,12 @@ function renderStandings(){
  document.getElementById("standingRows").innerHTML=standings.map((s,i)=>{
   const teamIndex=teams.indexOf(s[0]);
   const form=(formByTeam[teamIndex]||[]).concat(["—"]).slice(0,3);
-  const chips=form.map(v=>'<span class="form-chip '+(v==="G"?"win":v==="M"?"loss":"empty")+'" title="'+(v==="G"?"Galibiyet":v==="M"?"Mağlubiyet":"Henüz üçüncü doğrulanmış sonuç yok")+'">'+v+'</span>').join("");
+  const chips=form.map(v=>{
+   const cls=v==="W"?"win":v==="P1"?"onepoint":v==="L"?"loss":"empty";
+   const symbol=v==="W"?"✓":v==="P1"?"–":v==="L"?"×":"·";
+   const title=v==="W"?"Galibiyet: 2 veya 3 puan":v==="P1"?"2-1 mağlubiyet: 1 puan":v==="L"?"2-0 mağlubiyet: 0 puan":"Henüz doğrulanmış maç sonucu yok";
+   return '<span class="form-chip '+cls+'" title="'+title+'">'+symbol+'</span>';
+  }).join("");
   return '<tr><td><span class="rank '+(i===0?'top1':'')+'">'+(i+1)+'</span></td><td><span class="teamname">'+esc(s[0])+'</span></td><td>'+s[1]+'</td><td>'+s[2]+'</td><td>'+s[3]+'</td><td>'+s[4]+'</td><td>'+s[5]+'</td><td class="points">'+s[6]+'</td><td><div class="formline">'+chips+'</div></td></tr>';
  }).join('');
  document.getElementById("positionProbabilities").innerHTML=gibPositionProbabilities.map((p,i)=>'<div class="prob-card"><div class="prob-top"><span class="prob-rank">'+(i+1)+'. sıra</span><span class="prob-value">'+p.toFixed(1).replace(".",",")+'%</span></div><div class="prob-track"><div class="prob-fill" style="width:'+p+'%"></div></div></div>').join('');
