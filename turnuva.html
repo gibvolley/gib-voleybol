@@ -10,7 +10,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#f7f8fa,#e9edf3);color:var(--ink)}
 .wrap{max-width:1180px;margin:auto;padding:22px 18px 45px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.brand{font-size:13px;letter-spacing:2px;font-weight:900;color:var(--navy)}
+.brand{font-size:13px;letter-spacing:2px;font-weight:900;color:var(--navy)}.crest{width:58px;height:58px;display:block;flex:0 0 auto;object-fit:contain;filter:drop-shadow(0 4px 6px #101f4626)}
 .nav{display:flex;gap:9px;flex-wrap:wrap}.nav a{color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:10px;font-weight:800;font-size:13px;transition:.2s}.nav a:hover{border-color:var(--red);color:var(--red)}
 .hero{position:relative;overflow:hidden;background:linear-gradient(112deg,#101f46 0%,#172e5e 68%,#c91f35 68%,#c91f35 100%);border-radius:22px;padding:27px 30px;color:#fff;box-shadow:0 14px 34px #13234b20}
 .hero:before{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff2c;border-radius:50%;right:4%;top:-165px;box-shadow:0 0 0 26px #ffffff09,0 0 0 54px #ffffff07}
@@ -53,7 +53,7 @@ tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafb
 <body>
 <main class="wrap">
 <div class="top">
-  <div class="brand">GİB · VOLEYBOL</div>
+  <div class="brand"><img class="crest" src="assets/gib-volley-logo.svg" alt="GİB Voleybol Takımı logosu"><span>GİB · VOLEYBOL</span></div>
   <nav class="nav"><a href="index.html">← Ana sayfa</a><a href="maclar.html">Maç arşivi</a><a href="kadro.html">Takım kadrosu</a></nav>
 </div>
 <header class="hero">
