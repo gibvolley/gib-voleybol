@@ -1,9 +1,45 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2f5f3"><title>GİB Voleybol | Maçlar ve Takım İstatistikleri</title>
 <style>
-:root{font-family:system-ui,-apple-system,Arial,sans-serif;color:#20352c;background:#f2f5f3}*{box-sizing:border-box}body{margin:0;padding:20px}.wrap{max-width:1100px;margin:auto}.nav{display:flex;gap:15px;flex-wrap:wrap;margin-bottom:18px}.nav a{color:#176b50;text-decoration:none;font-weight:700}.head,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{margin:0 0 5px;font-size:28px}h2{font-size:19px;margin:0 0 14px}.muted{color:#708078;font-size:13px}.panel{background:#fff;border:1px solid #dce5df;border-radius:16px;padding:18px;margin:15px 0;box-shadow:0 5px 22px #173c2610}.btn{border:0;border-radius:9px;background:#176b50;color:white;padding:10px 14px;font-weight:800;cursor:pointer}.btn.light{background:#edf3ef;color:#24513e;border:1px solid #d6e2da}.btn.del{background:#fff0ee;color:#9b342b;border:1px solid #f1d0cc}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:11px}label{display:block;font-size:12px;color:#6c7c72;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid #ccd9d0;border-radius:8px;padding:10px;font:inherit;font-size:16px;color:#20352c;background:white}textarea{min-height:65px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.matchbtn{width:100%;text-align:left;padding:14px;border:1px solid #d8e3db;border-radius:12px;background:#f8faf8;cursor:pointer;color:#20352c}.matchbtn.active{border:2px solid #176b50;background:#edf6f0}.matchbtn b{display:block;font-size:17px;margin:5px 0}.score{color:#176b50;font-weight:900}.video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#111;margin-top:14px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e5ece7;white-space:nowrap}th{color:#176b50;font-size:12px}.empty{padding:20px;text-align:center;color:#7c8b82}.hidden{display:none!important}.notice{font-size:12px;color:#718078;line-height:1.5;margin-top:20px}.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}.statbox{background:#f5f8f5;border:1px solid #e0e9e2;border-radius:12px;padding:13px}.statbox strong{display:block;font-size:22px;color:#176b50;margin-top:5px}@media(max-width:600px){body{padding:12px}.panel{padding:13px}h1{font-size:23px}}
+:root{font-family:Arial,system-ui,sans-serif;color:#18223c;background:#f2f4f7;--navy:#101f46;--red:#c91f35;--ink:#18223c;--muted:#70798b;--line:#dce1e9}
+*{box-sizing:border-box}html{min-height:100%;background:#f2f4f7}body{margin:0;padding:22px 18px 40px;background:linear-gradient(145deg,#f7f8fa,#e9edf3)}
+.wrap{max-width:1160px;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:1000;letter-spacing:2px;font-size:13px}
+.crest{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--red);color:var(--red);font-weight:1000;font-size:22px;box-shadow:0 3px 9px #111d3d16}
+.nav{display:flex;gap:9px;flex-wrap:wrap}.nav a{color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:10px;font-weight:800;font-size:13px;transition:.2s}.nav a:hover{border-color:var(--red);color:var(--red)}
+.head,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0 0 5px;font-size:clamp(24px,3vw,31px);color:var(--navy)}h2{font-size:19px;color:var(--navy);margin:0 0 12px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px;margin:15px 0;box-shadow:0 7px 22px #1724470a}
+.btn{border:0;border-radius:10px;background:var(--navy);color:#fff;padding:10px 14px;font-weight:900;cursor:pointer;transition:.18s}
+.btn:hover{background:var(--red);transform:translateY(-1px)}
+.btn.light{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.light:hover{background:#f2f4f8;border-color:#bdc7d7;color:var(--red)}
+.btn.del{background:#fff0f1;color:#a82135;border:1px solid #f0cbd1}.btn.del:hover{background:var(--red);color:#fff}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:11px}
+label{display:block;font-size:12px;color:#626e83;margin-bottom:5px;font-weight:800}
+input,select,textarea{width:100%;border:1px solid #ccd4e0;border-radius:8px;padding:10px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #c91f3530;border-color:var(--red)}textarea{min-height:65px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.matchbtn{width:100%;text-align:left;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fafbfc;cursor:pointer;color:var(--ink);transition:.18s}
+.matchbtn:hover{border-color:#bac5d8;box-shadow:0 5px 15px #1523440c}.matchbtn.active{border:2px solid var(--red);background:#fff4f5}
+.matchbtn b{display:block;font-size:17px;margin:5px 0;color:var(--navy)}.score{color:var(--red);font-weight:1000}
+.video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#111;margin-top:14px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #edf0f4;white-space:nowrap}th{color:#fff;background:var(--navy);font-size:12px}td{font-size:13px}
+.empty{padding:20px;text-align:center;color:#7c8799}.hidden{display:none!important}
+.notice{font-size:12px;color:#5f6b80;line-height:1.5;margin-top:20px;padding:11px 13px;background:#f3f5f9;border-radius:10px;border-left:4px solid var(--red)}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
+.statbox{background:#f5f6f9;border:1px solid #e1e5ed;border-radius:12px;padding:13px}.statbox strong{display:block;font-size:22px;color:var(--navy);margin-top:5px}
+#authPanel{border-top:4px solid var(--red)}
+#appArea>.head{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px 20px;box-shadow:0 7px 22px #1724470a}
+#statForm>.panel{background:#f7f8fa!important;border-color:#e3e7ee!important}
+#syncStatus{padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:11px}
+@media(max-width:700px){body{padding:13px 12px 28px}.panel{padding:14px}.head{align-items:flex-start}#appArea>.head{padding:15px}.head>.actions{width:100%}.head>.actions .btn{flex:1}.form{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}h1{font-size:23px}}
 </style></head><body><main class="wrap">
-<nav class="nav"><a href="index.html">← Ana sayfa</a><a href="kadro.html">Takım kadrosu</a></nav>
+<div class="topbar"><div class="brand"><span class="crest">Gİ</span><span>GİB · VOLEYBOL</span></div><nav class="nav"><a href="index.html">← Ana sayfa</a><a href="turnuva.html">Fikstür ve puan durumu</a><a href="kadro.html">Takım kadrosu</a></nav></div>
 <section class="panel hidden" id="authPanel"><h2>Yönetici girişi</h2><p class="muted">Maç eklemek ve düzenlemek için yönetici hesabınla giriş yap.</p><form id="loginForm" class="form"><div><label>E-posta</label><input name="email" type="email" autocomplete="username" required></div><div><label>Şifre</label><input name="password" type="password" autocomplete="current-password" required></div><div style="align-self:end"><button class="btn">Giriş yap</button></div></form><p class="muted" id="authError" role="status"></p></section>
 <div id="appArea" class="hidden">
 <div class="head"><div><h1>Maçlar ve takım istatistikleri</h1><div class="muted">Maç seçerek skorunu, videosunu ve set bazında takım performansını görüntüle.</div></div><div class="actions"><button class="btn light" id="adminLoginBtn">Yönetici girişi</button><button class="btn hidden" id="toggleAdd">+ Maç ekle</button><button class="btn light hidden" id="logoutBtn">Çıkış yap</button></div></div>
