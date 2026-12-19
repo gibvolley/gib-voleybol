@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+<title id="title">GİB Voleybol Takımı</title>
+<desc id="desc">Lacivert kalkan içinde kırmızı-beyaz voleybol topu, file ve Ankara silüeti bulunan GİB takım arması.</desc>
+<defs>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#b7c2d3"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f14557"/><stop offset="1" stop-color="#a90f2c"/></linearGradient>
+  <clipPath id="shieldClip"><path d="M120 13 216 43 207 143Q198 197 120 228 42 197 33 143L24 43Z"/></clipPath>
+</defs>
+<path d="M120 6 224 38 214 146Q204 205 120 236 36 205 26 146L16 38Z" fill="#101f46" stroke="url(#metal)" stroke-width="7"/>
+<path d="M120 17 212 45 203 142Q194 194 120 224 46 194 37 142L28 45Z" fill="#132b59" stroke="#df263d" stroke-width="2.5"/>
+<g clip-path="url(#shieldClip)">
+  <path d="M25 73 107 26 120 35 39 91Z" fill="url(#red)"/>
+  <path d="M18 157Q82 98 155 115T235 85" fill="none" stroke="#e5223e" stroke-width="10"/>
+  <path d="M27 118 105 94M29 131 110 108M36 145 116 122M48 158 125 136" stroke="#e7edf5" stroke-width="2" opacity=".65"/>
+  <path d="M33 116 121 141M45 101 132 149M63 91 142 155M82 84 151 161" stroke="#e7edf5" stroke-width="1.4" opacity=".45"/>
+  <g fill="#fff" opacity=".96">
+    <path d="M48 90V76l8-3v17Zm13 0V67l8-3v26Zm13 0V72l10-3v21Zm15 0V57l10-3v36Zm15 0V62l10-3v31Z"/>
+    <path d="M84 55 120 43 155 55 150 60 120 51 89 60Z"/>
+    <path d="M88 61h64v28H88z" fill="#101f46"/>
+    <path d="M95 63v24m11-24v24m11-24v24m11-24v24m11-24v24m11-24v24" stroke="#fff" stroke-width="3"/>
+  </g>
+  <g transform="translate(159 88)">
+    <circle r="39" fill="#fff" stroke="#0b1735" stroke-width="5"/>
+    <path d="M-28-25Q-7-12 1 0T8 30M8-34Q-5-8-2 4T25 27M-36 4Q-8-6 12-1T36 9" fill="none" stroke="#162a52" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-28-25Q-7-12 1 0T8 30" fill="none" stroke="#d8203b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M11 164Q70 118 123 131T237 111" fill="none" stroke="#e5233e" stroke-width="7"/>
+</g>
+<path d="M53 153Q120 135 187 153L176 164H64Z" fill="#101f46" stroke="#d5deeb" stroke-width="1.5"/>
+<text x="120" y="176" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="48" font-weight="900" font-style="italic" letter-spacing="-3">GİB</text>
+<path d="M47 184H193" stroke="#e5233e" stroke-width="3"/>
+<text x="120" y="199" text-anchor="middle" fill="#f4f6fa" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="800" letter-spacing="2.2">VOLEYBOL TAKIMI</text>
+<path d="M120 205 125 214 135 215 127 222 129 231 120 226 111 231 113 222 105 215 115 214Z" fill="#e5233e" stroke="#fff" stroke-width="1.2"/>
+</svg>
