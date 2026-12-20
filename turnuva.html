@@ -150,7 +150,7 @@ tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafb
       <div><b>5,5%</b><span>İLK 3 SIRA</span></div>
       <div><b>46,9%</b><span>8. VEYA 9. SIRA</span></div>
     </div>
-    <p class="prob-note">Mevcut sınırlı sonuçlardan üretilmiş yaklaşık senaryo tahminidir, kesin sonuç veya resmi istatistik değildir. 18.12.2026 tarihli 10. maçın sonucu ve kalan maçlar hesaba katılmadığı için sonuçlar güncel skorlar girildikçe yenilenmelidir.</p>
+    <p class="prob-note">Mevcut sınırlı sonuçlardan üretilmiş yaklaşık senaryo tahminidir, kesin sonuç veya resmi istatistik değildir. 10. maç sonucu puan durumuna işlendi; ancak bu tahmini olasılık dağılımı henüz yeniden hesaplanmadı ve kalan maçlar tamamlandıkça güncellenmelidir.</p>
   </section>
 </section>
 
@@ -195,7 +195,7 @@ const matches=[
 [7,"2026-12-15","12:00",1,6,2,"2-0"],
 [8,"2026-12-16","12:00",0,4,2,"1-2"],
 [9,"2026-12-17","12:00",8,7,2,"2-1"],
-[10,"2026-12-18","11:15",3,5,2,null],
+[10,"2026-12-18","11:15",3,5,2,"2-1"],
 [11,"2026-12-21","12:00",2,0,3,null],
 [12,"2026-12-22","12:00",6,4,3,null],
 [13,"2026-12-23","12:00",5,8,3,null],
@@ -225,22 +225,22 @@ const matches=[
 ];
 const standings=[
 ["Ankara Kurumlar VDM",2,2,0,4,0,6],
-["Personel Müdürlüğü",2,2,0,4,1,5],
+["Personel Müdürlüğü",3,3,0,6,2,7],
 ["Doğanbey VDM",2,2,0,4,1,5],
 ["KDV-ÖTV Müdürlüğü",2,1,1,3,2,4],
 ["Eğitim Merkezi",2,1,1,2,2,3],
 ["İhtisas VDM",2,1,1,2,3,2],
 ["Hukuk İşleri Müd.-Sincan VDM",2,0,2,1,4,1],
 ["Gelir İdaresi Başkanlığı",2,0,2,1,4,1],
-["İdari ve Mali İşler Müd.",2,0,2,0,4,0]
+["İdari ve Mali İşler Müd.",3,0,3,1,6,1]
 ];
 const formByTeam=[
  ["L","P1"], // Hukuk İşleri: 0 puan, ardından 1 puan
  ["W","W"],  // Ankara Kurumlar
  ["P1","W"], // KDV-ÖTV
- ["W","W"],  // Personel
+ ["W","W","W"],  // Personel
  ["W","W"],  // Doğanbey
- ["L","L"],  // İdari ve Mali İşler
+ ["L","L","P1"],  // İdari ve Mali İşler
  ["W","L"],  // Eğitim Merkezi
  ["L","P1"], // Gelir İdaresi Başkanlığı
  ["L","W"]   // İhtisas
