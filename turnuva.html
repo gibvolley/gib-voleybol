@@ -280,13 +280,13 @@ function calculateFinalStandings(){
  return stats.sort((a,b)=>b.points-a.points||((b.setsFor-b.setsAgainst)-(a.setsFor-a.setsAgainst))||b.setsFor-a.setsFor||b.wins-a.wins||a.index-b.index);
 }
 function renderPlayoff(){
- const completed=matches.length===36&&matches.every(m=>m[6]&&/^\\d+-\\d+$/.test(m[6]));
+ const completed=matches.length===36&&matches.every(m=>m[6]&&/^\d+-\d+$/.test(m[6]));
  const status=document.getElementById("playoffStatus");
  const badge=document.getElementById("playoffBadge");
  const root=document.getElementById("playoffBracket");
  const ranked=completed?calculateFinalStandings():[];
  const seed=n=>completed?ranked[n-1].name:(n+". lig sırası");
- const card=(label,a,b)=>'<article class="bracket-match '+(completed?'':'pending')+'"><small>'+label+'</small><div class="bracket-pair"><div class="bracket-team"><span>'+esc(a)+'</span><b>'+(completed?'':'#'+(label.match(/\\d+/)||[''])[0])+'</b></div><div class="bracket-vs">VS</div><div class="bracket-team"><span>'+esc(b)+'</span><b></b></div></div></article>';
+ const card=(label,a,b)=>'<article class="bracket-match '+(completed?'':'pending')+'"><small>'+label+'</small><div class="bracket-pair"><div class="bracket-team"><span>'+esc(a)+'</span><b>'+(completed?'':'#'+(label.match(/\d+/)||[''])[0])+'</b></div><div class="bracket-vs">VS</div><div class="bracket-team"><span>'+esc(b)+'</span><b></b></div></div></article>';
  const winner=(n)=>n+". eşleşme galibi";
  root.innerHTML=
   '<div class="bracket-round"><h3>Çeyrek final</h3><div class="bracket-matches">'+
@@ -304,7 +304,7 @@ function renderPlayoff(){
   status.textContent="36 maç tamamlandı. Çeyrek final takımları son lig sıralamasına göre belirlendi.";
  }else{
   badge.textContent="36 MAÇ SONRASI";
-  const count=matches.filter(m=>m[6]&&/^\\d+-\\d+$/.test(m[6])).length;
+  const count=matches.filter(m=>m[6]&&/^\d+-\d+$/.test(m[6])).length;
   status.textContent=count+"/36 maçın skoru kayıtlı. Tüm sonuçlar girildiğinde takım adları ve eşleşmeler otomatik belirlenecek.";
  }
 }
