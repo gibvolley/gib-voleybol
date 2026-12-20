@@ -76,22 +76,31 @@ tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafb
 .prob-summary{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
 .prob-summary div{display:flex;align-items:center;gap:6px;padding:7px 9px}
 .prob-summary b{font-size:13px}.prob-summary span{font-size:9px}
-.bracket-layout{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:12px;align-items:center}
-.bracket-round{min-width:0}
-.bracket-round h3{margin:0 0 8px;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}
-.bracket-matches{display:grid;gap:8px}
-.bracket-round:first-child .bracket-matches{grid-template-columns:repeat(2,minmax(0,1fr))}
-.bracket-match{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px;min-width:0}
-.bracket-match.pending{background:#fafbfc;border-style:dashed}
-.bracket-match small{display:block;font-size:9px;font-weight:900;color:var(--red);margin-bottom:7px}
-.bracket-pair{display:grid;gap:5px}
-.bracket-team{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:10px;font-weight:800;min-width:0}
+.bracket-layout{display:grid;grid-template-columns:minmax(150px,1fr) minmax(135px,.9fr) minmax(175px,1.1fr) minmax(135px,.9fr) minmax(150px,1fr);grid-template-areas:"qfl sfl champ sfr qfr";gap:12px;align-items:center;overflow-x:auto;padding:8px 3px 12px}
+.bracket-round{min-width:0;position:relative}
+.bracket-round h3{margin:0 0 10px;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase;text-align:center}
+.bracket-matches{display:grid;gap:34px}
+.bracket-round.qf-left{grid-area:qfl}.bracket-round.sf-left{grid-area:sfl}.bracket-round.championship{grid-area:champ}.bracket-round.sf-right{grid-area:sfr}.bracket-round.qf-right{grid-area:qfr}
+.bracket-round.qf-left:after,.bracket-round.qf-right:before{content:"";position:absolute;top:50%;height:1px;width:13px;background:#c9d1dd}
+.bracket-round.qf-left:after{right:-13px}.bracket-round.qf-right:before{left:-13px}
+.bracket-round.sf-left:after,.bracket-round.sf-right:before{content:"";position:absolute;top:50%;height:1px;width:13px;background:#c9d1dd}
+.bracket-round.sf-left:after{right:-13px}.bracket-round.sf-right:before{left:-13px}
+.bracket-round.sf-left .bracket-matches,.bracket-round.sf-right .bracket-matches,.bracket-round.championship .bracket-matches{gap:8px}
+.bracket-match{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;min-width:0;box-shadow:0 3px 10px #17244708}
+.bracket-match.pending{background:#fafbfc;border-style:dashed;box-shadow:none}
+.bracket-match small{display:block;font-size:9px;font-weight:900;color:var(--red);margin-bottom:8px;line-height:1.4}
+.bracket-pair{display:grid;gap:6px}
+.bracket-team{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:10px;font-weight:800;min-width:0;line-height:1.3}
 .bracket-team span{overflow-wrap:anywhere}
 .bracket-team b{font-size:9px;color:var(--muted);font-weight:800;white-space:nowrap}
 .bracket-vs{font-size:8px;color:#9aa2af;font-weight:900;text-align:center}
-.bracket-round:last-child .bracket-match{border-color:#d5b45f;background:#fffdf6}
-@media(max-width:760px){.prob-grid{grid-template-columns:repeat(9,minmax(48px,1fr));overflow-x:auto}.prob-card{min-width:48px}.prob-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.prob-summary div{display:block}.bracket-layout{grid-template-columns:1fr}.bracket-round:first-child .bracket-matches{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.prob-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.bracket-round:first-child .bracket-matches{grid-template-columns:1fr}}
+.bracket-round.championship h3{color:#997020}
+.bracket-round.championship .bracket-match{border:2px solid #d5b45f;background:linear-gradient(145deg,#fffdf5,#fff8e4);box-shadow:0 8px 20px #b68b241b;padding:15px 12px}
+.bracket-round.championship .bracket-match small{text-align:center;color:#997020;font-size:11px;letter-spacing:.5px}
+.bracket-round.championship .bracket-team{font-size:12px}
+.bracket-round.championship .bracket-vs{color:#997020;font-size:10px}
+@media(max-width:760px){.prob-grid{grid-template-columns:repeat(9,minmax(48px,1fr));overflow-x:auto}.prob-card{min-width:48px}.prob-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.prob-summary div{display:block}.bracket-layout{min-width:900px}}
+@media(max-width:420px){.prob-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.prob-grid{grid-template-columns:1fr}.prob-summary{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.fixtures{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.fixtures{grid-template-columns:1fr}.hero{padding:23px 20px}.section{padding:14px}.sectionhead{align-items:stretch}.filter{max-width:none}.fixture{padding:9px 10px}.team{font-size:11.5px}.matchno,.when{font-size:10px}.fixturefoot{font-size:9px}}
 </style>
@@ -289,16 +298,23 @@ function renderPlayoff(){
  const card=(label,a,b)=>'<article class="bracket-match '+(completed?'':'pending')+'"><small>'+label+'</small><div class="bracket-pair"><div class="bracket-team"><span>'+esc(a)+'</span><b>'+(completed?'':'#'+(label.match(/\d+/)||[''])[0])+'</b></div><div class="bracket-vs">VS</div><div class="bracket-team"><span>'+esc(b)+'</span><b></b></div></div></article>';
  const winner=(n)=>n+". eşleşme galibi";
  root.innerHTML=
-  '<div class="bracket-round"><h3>Çeyrek final</h3><div class="bracket-matches">'+
+  '<div class="bracket-round qf-left"><h3>Çeyrek final</h3><div class="bracket-matches">'+
    card("ÇF 1 · 1. sıra / 8. sıra",seed(1),seed(8))+
    card("ÇF 2 · 4. sıra / 5. sıra",seed(4),seed(5))+
+  '</div></div>'+
+  '<div class="bracket-round sf-left"><h3>Yarı final</h3><div class="bracket-matches">'+
+   card("YF 1",winner(1),winner(2))+
+  '</div></div>'+
+  '<div class="bracket-round championship"><h3>Final</h3><div class="bracket-matches">'+
+   card("ŞAMPİYONLUK", "YF 1 galibi","YF 2 galibi")+
+  '</div></div>'+
+  '<div class="bracket-round sf-right"><h3>Yarı final</h3><div class="bracket-matches">'+
+   card("YF 2",winner(3),winner(4))+
+  '</div></div>'+
+  '<div class="bracket-round qf-right"><h3>Çeyrek final</h3><div class="bracket-matches">'+
    card("ÇF 3 · 2. sıra / 7. sıra",seed(2),seed(7))+
    card("ÇF 4 · 3. sıra / 6. sıra",seed(3),seed(6))+
-  '</div></div>'+
-  '<div class="bracket-round"><h3>Yarı final</h3><div class="bracket-matches">'+
-   card("YF 1",winner(1),winner(2))+card("YF 2",winner(3),winner(4))+
-  '</div></div>'+
-  '<div class="bracket-round"><h3>Final</h3><div class="bracket-matches">'+card("ŞAMPİYONLUK", "YF 1 galibi","YF 2 galibi")+'</div></div>';
+  '</div></div>';
  if(completed){
   badge.textContent="EŞLEŞMELER HAZIR";
   status.textContent="36 maç tamamlandı. Çeyrek final takımları son lig sıralamasına göre belirlendi.";
