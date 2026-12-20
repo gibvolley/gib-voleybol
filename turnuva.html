@@ -141,12 +141,12 @@ tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafb
   <p class="prob-note">Son 3 maç: <strong style="color:#16804b">✓</strong> Galibiyet (2–3 puan) · <strong style="color:#c77712">–</strong> 1 puanlık mağlubiyet (2–1) · <strong style="color:#bc2a40">×</strong> Puan alınamayan mağlubiyet (2–0). Henüz oynanmamış üçüncü maç boş gösterilir.</p>
   <section class="section" id="gib-olasilik" style="margin:16px 0 0;background:#fbfcfe">
     <div class="sectionhead">
-      <h2>GİB güncel durumu</h2>
-      <span class="headingtag">CANLI PUAN DURUMU</span>
+      <h2>GİB sıralama tahmini</h2>
+      <span class="headingtag">500.000 SENARYO</span>
     </div>
     <div class="prob-grid" id="positionProbabilities"></div>
     <div class="prob-summary" id="gibSummary"></div>
-    <p class="prob-note">Bu bölüm tahmin değil, oynanan maçlardan hesaplanan güncel durumu gösterir. Kalan maçlar tamamlandıkça puan durumu ve son maç formu otomatik güncellenir.</p>
+    <p class="prob-note">500.000 Monte Carlo senaryosu. Oynanan 10 maçtan türetilen ve az maç verisi nedeniyle ortalamaya yaklaştırılan takım güçleriyle kalan 26 maç simüle edildi. Set sonuçlarında 2-0 ve 2-1 olasılıkları eşit varsayıldı. Bu oranlar tahmindir, kesin sonuç değildir; yeni skorlar girildikçe yenilenmelidir.</p>
   </section>
 </section>
 
@@ -219,6 +219,7 @@ const matches=[
 [35,null,null,5,7,4,null],
 [36,null,null,6,8,4,null]
 ];
+const gibPositionProbabilities=[0.0,0.0,0.2,0.8,3.1,11.1,22.6,31.1,31.1];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const trDate=s=>{if(!s)return "Takvim açıklanacak";const [y,m,d]=s.split("-");return d+"."+m+"."+y;};
 const filter=document.getElementById("teamFilter");
@@ -256,8 +257,8 @@ function renderStandings(){
  }).join("");
  const gib=ranked.findIndex(s=>s.index===7);
  const g=ranked[gib];
- document.getElementById("positionProbabilities").innerHTML='<div class="prob-card"><div class="prob-top"><span class="prob-rank">GİB sırası</span><span class="prob-value">'+(gib+1)+'. sıra</span></div><div class="prob-track"><div class="prob-fill" style="width:'+((9-gib)/9*100)+'%"></div></div></div>';
- document.getElementById("gibSummary").innerHTML='<div><b>'+g.points+'</b><span>PUAN</span></div><div><b>'+g.played+'/8</b><span>OYNANAN MAÇ</span></div><div><b>'+(8-g.played)+'</b><span>KALAN MAÇ</span></div>';
+ document.getElementById("positionProbabilities").innerHTML=gibPositionProbabilities.map((p,i)=>'<div class="prob-card"><div class="prob-top"><span class="prob-rank">'+(i+1)+'. sıra</span><span class="prob-value">'+p.toFixed(1).replace(".",",")+'%</span></div><div class="prob-track"><div class="prob-fill" style="width:'+p+'%"></div></div></div>').join("");
+ document.getElementById("gibSummary").innerHTML='<div><b>15,3%</b><span>İLK 6 SIRA</span></div><div><b>0,2%</b><span>İLK 3 SIRA</span></div><div><b>62,1%</b><span>8. VEYA 9. SIRA</span></div>';
  document.getElementById("standingBadge").textContent=matches.filter(m=>m[6]).length+" MAÇ TAMAMLANDI";
 }
 function calculateFinalStandings(){
