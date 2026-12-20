@@ -67,7 +67,31 @@ tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafb
 .prob-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .prob-summary div{background:#f3f5f8;border-radius:10px;padding:10px}
 .prob-summary b{display:block;color:var(--navy);font-size:17px}.prob-summary span{color:var(--muted);font-size:10px;font-weight:800}
-@media(max-width:760px){.prob-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.prob-summary{grid-template-columns:1fr 1fr}}
+.prob-grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+.prob-card{padding:8px 6px;border-radius:9px}
+.prob-top{display:grid;justify-items:center;gap:3px;margin-bottom:6px}
+.prob-rank{font-size:10px}
+.prob-value{font-size:13px}
+.prob-track{height:5px}
+.prob-summary{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.prob-summary div{display:flex;align-items:center;gap:6px;padding:7px 9px}
+.prob-summary b{font-size:13px}.prob-summary span{font-size:9px}
+.bracket-layout{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:12px;align-items:center}
+.bracket-round{min-width:0}
+.bracket-round h3{margin:0 0 8px;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.bracket-matches{display:grid;gap:8px}
+.bracket-round:first-child .bracket-matches{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bracket-match{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px;min-width:0}
+.bracket-match.pending{background:#fafbfc;border-style:dashed}
+.bracket-match small{display:block;font-size:9px;font-weight:900;color:var(--red);margin-bottom:7px}
+.bracket-pair{display:grid;gap:5px}
+.bracket-team{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:10px;font-weight:800;min-width:0}
+.bracket-team span{overflow-wrap:anywhere}
+.bracket-team b{font-size:9px;color:var(--muted);font-weight:800;white-space:nowrap}
+.bracket-vs{font-size:8px;color:#9aa2af;font-weight:900;text-align:center}
+.bracket-round:last-child .bracket-match{border-color:#d5b45f;background:#fffdf6}
+@media(max-width:760px){.prob-grid{grid-template-columns:repeat(9,minmax(48px,1fr));overflow-x:auto}.prob-card{min-width:48px}.prob-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.prob-summary div{display:block}.bracket-layout{grid-template-columns:1fr}.bracket-round:first-child .bracket-matches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.prob-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.bracket-round:first-child .bracket-matches{grid-template-columns:1fr}}
 @media(max-width:420px){.prob-grid{grid-template-columns:1fr}.prob-summary{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.fixtures{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.fixtures{grid-template-columns:1fr}.hero{padding:23px 20px}.section{padding:14px}.sectionhead{align-items:stretch}.filter{max-width:none}.fixture{padding:9px 10px}.team{font-size:11.5px}.matchno,.when{font-size:10px}.fixturefoot{font-size:9px}}
 </style>
@@ -97,18 +121,27 @@ tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafb
   <p class="prob-note">Son 3 maç: <strong style="color:#16804b">✓</strong> Galibiyet (2–3 puan) · <strong style="color:#c77712">–</strong> 1 puanlık mağlubiyet (2–1) · <strong style="color:#bc2a40">×</strong> Puan alınamayan mağlubiyet (2–0). Henüz oynanmamış üçüncü maç boş gösterilir.</p>
   <section class="section" id="gib-olasilik" style="margin:16px 0 0;background:#fbfcfe">
     <div class="sectionhead">
-      <h2>Gelir İdaresi Başkanlığı · sıralama olasılıkları</h2>
-      <span class="headingtag">MODEL TAHMİNİ</span>
+      <h2>GİB sıralama ihtimali</h2>
+      <span class="headingtag">TAHMİNİ DAĞILIM</span>
     </div>
-    <p class="prob-intro">Mevcut 1 puan ve 1–4 set durumu başlangıç alınarak, kalan 27 karşılaşma için 500.000 olası turnuva senaryosu simüle edildi. Aşağıdaki yüzdeler GİB'in ligi ilgili sırada bitirme tahminidir.</p>
     <div class="prob-grid" id="positionProbabilities"></div>
     <div class="prob-summary">
       <div><b>34,1%</b><span>İLK 6 SIRA</span></div>
       <div><b>5,5%</b><span>İLK 3 SIRA</span></div>
       <div><b>46,9%</b><span>8. VEYA 9. SIRA</span></div>
     </div>
-    <p class="prob-note">Veri kesimi: 17.12.2026 tarihli son doğrulanmış puan tablosu ve 1–9 numaralı maç sonuçları. 10. maçın (18.12.2026) sonucu henüz paylaşılmadığı için sonuçlanmamış kabul edildi; 10–36 arasındaki 27 maç simülasyona dahil edildi. Takım güçleri mevcut maç başına puan ve set farkından türetildi, yalnızca iki maçlık örneklem nedeniyle ortalamaya doğru yumuşatıldı. Eşit puanlarda set farkı ve ardından alınan set esas alındı. Bu oranlar resmi olasılık veya garanti değil, mevcut sınırlı veriye dayalı senaryo tahminidir.</p>
+    <p class="prob-note">Mevcut sınırlı sonuçlardan üretilmiş yaklaşık senaryo tahminidir, kesin sonuç veya resmi istatistik değildir. 18.12.2026 tarihli 10. maçın sonucu ve kalan maçlar hesaba katılmadığı için sonuçlar güncel skorlar girildikçe yenilenmelidir.</p>
   </section>
+</section>
+
+<section class="section" id="playoff">
+  <div class="sectionhead">
+    <h2>Playoff eşleşmeleri</h2>
+    <span class="headingtag" id="playoffBadge">36 MAÇ SONRASI</span>
+  </div>
+  <p class="prob-intro" id="playoffStatus">Lig aşamasındaki 36 maçın tüm skorları tamamlandığında ilk 8 takım otomatik sıralanır ve çeyrek final eşleşmeleri burada oluşur.</p>
+  <div class="bracket-layout" id="playoffBracket"></div>
+  <p class="prob-note">Çeyrek finaller: 1–8, 4–5, 2–7 ve 3–6. Yarı finallerde ilk iki eşleşmenin galipleri, son iki eşleşmenin galipleri karşılaşır. Sıralama puan, set averajı ve alınan set ölçütleriyle hesaplanır.</p>
 </section>
 
 <section class="section" id="fikstur">
@@ -231,8 +264,52 @@ function renderStandings(){
  }).join('');
  document.getElementById("positionProbabilities").innerHTML=gibPositionProbabilities.map((p,i)=>'<div class="prob-card"><div class="prob-top"><span class="prob-rank">'+(i+1)+'. sıra</span><span class="prob-value">'+p.toFixed(1).replace(".",",")+'%</span></div><div class="prob-track"><div class="prob-fill" style="width:'+p+'%"></div></div></div>').join('');
 }
+function calculateFinalStandings(){
+ const stats=teams.map((name,index)=>({name,index,played:0,wins:0,losses:0,setsFor:0,setsAgainst:0,points:0}));
+ matches.forEach(m=>{
+  if(!m[6])return;
+  const [a,b]=m[6].split("-").map(Number);
+  if(!Number.isFinite(a)||!Number.isFinite(b))return;
+  const left=stats[m[3]],right=stats[m[4]];
+  left.played++;right.played++;
+  left.setsFor+=a;left.setsAgainst+=b;
+  right.setsFor+=b;right.setsAgainst+=a;
+  if(a>b){left.wins++;right.losses++;left.points+=a===2&&b===0?3:2;right.points+=b===1?1:0;}
+  else if(b>a){right.wins++;left.losses++;right.points+=b===2&&a===0?3:2;left.points+=a===1?1:0;}
+ });
+ return stats.sort((a,b)=>b.points-a.points||((b.setsFor-b.setsAgainst)-(a.setsFor-a.setsAgainst))||b.setsFor-a.setsFor||b.wins-a.wins||a.index-b.index);
+}
+function renderPlayoff(){
+ const completed=matches.length===36&&matches.every(m=>m[6]&&/^\\d+-\\d+$/.test(m[6]));
+ const status=document.getElementById("playoffStatus");
+ const badge=document.getElementById("playoffBadge");
+ const root=document.getElementById("playoffBracket");
+ const ranked=completed?calculateFinalStandings():[];
+ const seed=n=>completed?ranked[n-1].name:(n+". lig sırası");
+ const card=(label,a,b)=>'<article class="bracket-match '+(completed?'':'pending')+'"><small>'+label+'</small><div class="bracket-pair"><div class="bracket-team"><span>'+esc(a)+'</span><b>'+(completed?'':'#'+(label.match(/\\d+/)||[''])[0])+'</b></div><div class="bracket-vs">VS</div><div class="bracket-team"><span>'+esc(b)+'</span><b></b></div></div></article>';
+ const winner=(n)=>n+". eşleşme galibi";
+ root.innerHTML=
+  '<div class="bracket-round"><h3>Çeyrek final</h3><div class="bracket-matches">'+
+   card("ÇF 1 · 1. sıra / 8. sıra",seed(1),seed(8))+
+   card("ÇF 2 · 4. sıra / 5. sıra",seed(4),seed(5))+
+   card("ÇF 3 · 2. sıra / 7. sıra",seed(2),seed(7))+
+   card("ÇF 4 · 3. sıra / 6. sıra",seed(3),seed(6))+
+  '</div></div>'+
+  '<div class="bracket-round"><h3>Yarı final</h3><div class="bracket-matches">'+
+   card("YF 1",winner(1),winner(2))+card("YF 2",winner(3),winner(4))+
+  '</div></div>'+
+  '<div class="bracket-round"><h3>Final</h3><div class="bracket-matches">'+card("ŞAMPİYONLUK", "YF 1 galibi","YF 2 galibi")+'</div></div>';
+ if(completed){
+  badge.textContent="EŞLEŞMELER HAZIR";
+  status.textContent="36 maç tamamlandı. Çeyrek final takımları son lig sıralamasına göre belirlendi.";
+ }else{
+  badge.textContent="36 MAÇ SONRASI";
+  const count=matches.filter(m=>m[6]&&/^\\d+-\\d+$/.test(m[6])).length;
+  status.textContent=count+"/36 maçın skoru kayıtlı. Tüm sonuçlar girildiğinde takım adları ve eşleşmeler otomatik belirlenecek.";
+ }
+}
 filter.addEventListener("change",renderFixtures);
-renderFixtures();renderStandings();
+renderFixtures();renderStandings();renderPlayoff();
 </script>
 </body>
 </html>
