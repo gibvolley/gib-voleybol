@@ -1,15 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 560" role="img" aria-labelledby="title">
-<title id="title">GİB Voleybol takım arması</title>
-<defs><linearGradient id="navy" x2="1" y2="1"><stop stop-color="#244477"/><stop offset="1" stop-color="#091632"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset="1" stop-color="#bd8e37"/></linearGradient></defs>
-<path d="M256 18 474 92v176c0 133-89 219-218 274C127 487 38 401 38 268V92Z" fill="#c89d4c"/>
-<path d="M256 31 460 101v166c0 122-80 202-204 256C132 469 52 389 52 267V101Z" fill="url(#navy)" stroke="#fff" stroke-width="9"/>
-<path d="M75 120 256 58l181 62v143c0 103-66 174-181 226C141 437 75 366 75 263Z" fill="none" stroke="#c89d4c" stroke-width="5"/>
-<g fill="#f6f1e5" stroke="#c99b42" stroke-width="3"><path d="M126 196v-26l15-16 15 16v26zM119 196h45v7h-45z"/><path d="M177 196v-42l20-20 20 20v42zM171 196h52v7h-52z"/><path d="M278 196v-34l18-18 18 18v34zM272 196h52v7h-52z"/><path d="M339 196v-24l16-16 16 16v24zM333 196h44v7h-44z"/></g>
-<path d="M240 155h32v-28h-32zM232 127h48l-24-25z" fill="#c99b42"/>
-<path d="M256 77 261 91 276 91 264 100 269 114 256 105 243 114 248 100 236 91 251 91Z" fill="#fff"/>
-<path d="M108 215h296v8H108z" fill="#c91f35"/><path d="M108 230h296v5H108z" fill="#fff"/>
-<text x="256" y="341" text-anchor="middle" font-family="Arial,sans-serif" font-size="105" font-weight="900" letter-spacing="2" fill="#fff">GİB</text>
-<g transform="translate(256 414)" fill="none" stroke="#c99b42" stroke-width="8" stroke-linecap="round"><path d="M-110 18C-145-8-143-49-122-75M-122-75l-3 29M-122-75l26 10M110 18C145-8 143-49 122-75M122-75l3 29M122-75l-26 10"/></g>
-<circle cx="256" cy="432" r="53" fill="#fff" stroke="#c99b42" stroke-width="8"/>
-<path d="M225 399c25 9 44 26 57 52M211 429c28-9 57-6 88 10M244 381c-8 28-8 58 1 101M286 392c-26 19-44 44-54 75" fill="none" stroke="#c91f35" stroke-width="7" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 700" role="img" aria-labelledby="t">
+<title id="t">GİB Voleybol</title>
+<defs>
+ <linearGradient id="navy" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#14294d"/><stop offset="1" stop-color="#06142b"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ed101b"/><stop offset="1" stop-color="#8d0714"/></linearGradient>
+ <linearGradient id="ball" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c8d1dc"/></linearGradient>
+ <clipPath id="shield"><path d="M320 30 584 128 564 405Q544 585 320 674 96 585 76 405L56 128Z"/></clipPath>
+</defs>
+<path d="M320 17 597 119 577 408Q555 603 320 687 85 603 63 408L43 119Z" fill="#fff" stroke="#aeb7c3" stroke-width="5"/>
+<path d="M320 30 584 128 564 405Q544 585 320 674 96 585 76 405L56 128Z" fill="url(#navy)" stroke="#fff" stroke-width="12"/>
+<g clip-path="url(#shield)">
+ <path d="M45 300H595V440H45Z" fill="#0a1a35"/>
+ <path d="M78 293 562 293 558 444 82 444Z" fill="#10213e" stroke="#fff" stroke-width="8"/>
+ <g fill="#fff" stroke="#fff" stroke-width="3">
+  <path d="M94 302V420M148 296V426M202 290V432M256 287V436M384 287V436M438 290V432M492 296V426M546 302V420" fill="none"/>
+  <path d="M80 340Q320 286 560 340M80 385Q320 332 560 385M80 430Q320 380 560 430" fill="none" stroke-width="5"/>
+ </g>
+ <path d="M60 282 60 220 125 198 125 151 278 151 278 252 300 252 300 116 320 89 340 116 340 252 362 252 362 176 388 176 388 143 411 143 411 177 430 177 430 156 455 156 455 177 478 177 478 145 504 145 504 177 531 177 531 280Z" fill="#07152d" stroke="#fff" stroke-width="5"/>
+ <path d="M130 158 273 158 273 248H130Z" fill="#07152d" stroke="#fff" stroke-width="5"/>
+ <path d="M144 175V244M171 175V244M198 175V244M225 175V244M252 175V244" stroke="#fff" stroke-width="8"/>
+ <path d="M310 100V42M330 100V42" stroke="#07152d" stroke-width="8"/>
+ <path d="M320 42V22" stroke="#07152d" stroke-width="7"/>
+ <path d="M319 26C285 18 285 5 319 0 353 5 353 18 319 26Z" fill="#fff" stroke="#07152d" stroke-width="6"/>
+ <path d="M288 28Q320 10 352 28M294 43Q320 27 346 43M299 57Q320 43 341 57M304 71Q320 60 336 71" fill="none" stroke="#fff" stroke-width="8"/>
+ <path d="M444 150V57" stroke="#07152d" stroke-width="7"/>
+ <path d="M449 60Q495 52 535 85L535 143Q492 112 449 121Z" fill="#e50920" stroke="#fff" stroke-width="3"/>
+ <path d="M481 88a18 18 0 1 0 25 25 21 21 0 1 1-25-25" fill="#fff"/>
+ <path d="M512 92 516 103 528 103 518 110 522 121 512 114 502 121 506 110 496 103 508 103Z" fill="#fff"/>
+ <g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round">
+  <path d="M80 272q18-22 36 0q18-24 36 0q18-23 36 0q18-24 36 0q18-24 36 0"/>
+  <path d="M400 270q18-22 36 0q18-24 36 0q18-23 36 0q18-24 36 0"/>
+ </g>
+</g>
+<circle cx="320" cy="316" r="111" fill="#06142b" stroke="#fff" stroke-width="12"/>
+<circle cx="320" cy="316" r="96" fill="url(#ball)" stroke="#fff" stroke-width="4"/>
+<path d="M247 236Q285 253 300 294Q308 316 290 339Q260 362 218 345Q210 291 247 236Z" fill="#ffc400" stroke="#07152d" stroke-width="9"/>
+<path d="M335 222Q385 236 405 282Q416 317 391 349Q364 368 331 346Q355 305 330 274Q314 252 335 222Z" fill="#0757bd" stroke="#07152d" stroke-width="9"/>
+<path d="M225 355Q275 373 310 343Q331 325 349 311Q376 336 367 376Q323 419 261 398Q237 386 225 355Z" fill="#fff" stroke="#07152d" stroke-width="9"/>
+<path d="M320 205Q290 247 302 286Q314 310 344 318M412 290Q367 289 344 318M266 405Q291 372 310 343" fill="none" stroke="#07152d" stroke-width="10"/>
+<path d="M66 402Q320 323 574 402L548 535Q320 474 92 535Z" fill="#07152d" stroke="#fff" stroke-width="10"/>
+<path d="M75 405Q320 333 565 405L544 518Q320 461 96 518Z" fill="none" stroke="#ed101b" stroke-width="12"/>
+<text x="320" y="493" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="132" font-weight="900" letter-spacing="-6" fill="#fff" stroke="#d9dfe8" stroke-width="2">GİB</text>
+<path d="M110 536Q320 489 530 536L320 655Z" fill="url(#red)" stroke="#fff" stroke-width="8"/>
+<g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round">
+ <path d="M300 608Q236 597 206 538M206 538l4 34M206 538l30 14M340 608Q404 597 434 538M434 538l-4 34M434 538l-30 14"/>
+</g>
+<path d="M320 543 331 571 361 572 338 590 346 619 320 602 294 619 302 590 279 572 309 571Z" fill="#fff" stroke="#aeb7c3" stroke-width="4"/>
 </svg>
