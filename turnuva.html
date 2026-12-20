@@ -263,7 +263,7 @@ function renderStandings(){
 function calculateFinalStandings(){
  const stats=teams.map((name,index)=>({name,index,played:0,wins:0,losses:0,setsFor:0,setsAgainst:0,points:0,form:[]}));
  matches.forEach(m=>{
-  if(!m[6]||!/^\\d+-\\d+$/.test(m[6]))return;
+  if(!m[6]||!/^\d+-\d+$/.test(m[6]))return;
   const [a,b]=m[6].split("-").map(Number);
   const left=stats[m[3]],right=stats[m[4]];
   left.played++;right.played++;
