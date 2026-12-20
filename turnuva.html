@@ -306,8 +306,8 @@ function renderPlayoff(){
  const root=document.getElementById("playoffBracket");
  const ranked=completed?calculateFinalStandings():[];
  const seed=n=>completed?ranked[n-1].name:(n+". lig sırası");
- const card=(label,a,b)=>'<article class="bracket-match '+(completed?'':'pending')+'"><small>'+label+'</small><div class="bracket-pair"><div class="bracket-team"><span>'+esc(a)+'</span><b>'+(completed?'':'#'+(label.match(/\d+/)||[''])[0])+'</b></div><div class="bracket-vs">VS</div><div class="bracket-team"><span>'+esc(b)+'</span><b></b></div></div></article>';
- const winner=(n)=>n+". eşleşme galibi";
+ const card=(label,a,b)=>'<article class="bracket-match '+(completed?'':'pending')+'"><small>'+label+'</small><div class="bracket-pair"><div class="bracket-team"><span>'+esc(a)+'</span></div><div class="bracket-vs">VS</div><div class="bracket-team"><span>'+esc(b)+'</span></div></div></article>';
+ const winner=(n)=>"ÇF"+n+" galibi";
  root.innerHTML=
   '<div class="bracket-round qf-left"><h3>Çeyrek final</h3><div class="bracket-matches">'+
    card("ÇF 1 · 1. sıra / 8. sıra",seed(1),seed(8))+
