@@ -1,30 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
-<title id="title">GİB Voleybol Takımı</title>
-<desc id="desc">Lacivert kalkan içinde Ankara silüeti, voleybol topu ve GİB yazısı bulunan sade takım arması.</desc>
-<defs>
-  <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1d376c"/><stop offset="1" stop-color="#09152f"/></linearGradient>
-  <linearGradient id="ball" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cbd5e4"/></linearGradient>
-  <clipPath id="inside"><path d="M120 22 204 48 196 141Q188 190 120 218 52 190 44 141L36 48Z"/></clipPath>
-</defs>
-<path d="M120 7 220 38 211 145Q201 205 120 234 39 205 29 145L20 38Z" fill="#101f46" stroke="#dce4f0" stroke-width="6"/>
-<path d="M120 19 208 46 200 142Q191 196 120 224 49 196 40 142L32 46Z" fill="url(#shield)" stroke="#d9233e" stroke-width="3"/>
-<g clip-path="url(#inside)">
-  <path d="M28 91H212" stroke="#d9233e" stroke-width="4"/>
-  <g fill="#e9eef6">
-    <path d="M48 89V73h10v16Zm14 0V62h10v27Zm14 0V70h11v19Zm15 0V53h12v36Zm16 0V66h10v23Z"/>
-    <path d="M46 73 96 48 146 73Z" fill="#dce5f2"/>
-    <path d="M91 58 96 44 101 58Z" fill="#d9233e"/>
-  </g>
-  <g transform="translate(159 91)">
-    <circle r="36" fill="url(#ball)" stroke="#fff" stroke-width="3"/>
-    <path d="M-25-25C-5-15 4 0 7 27M8-33C-7-10-5 9 22 27M-34 1C-10-7 12-5 34 8" fill="none" stroke="#172d59" stroke-width="6" stroke-linecap="round"/>
-    <path d="M-25-25C-5-15 4 0 7 27" fill="none" stroke="#d9233e" stroke-width="4" stroke-linecap="round"/>
-  </g>
-  <path d="M35 132Q120 111 205 132" fill="none" stroke="#d9233e" stroke-width="5"/>
-</g>
-<path d="M48 145Q120 128 192 145L181 158H59Z" fill="#0a1734" stroke="#dce4f0" stroke-width="1.5"/>
-<text x="120" y="184" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="47" font-weight="900" font-style="italic" letter-spacing="-3">GİB</text>
-<path d="M55 192H185" stroke="#e5233e" stroke-width="3"/>
-<text x="120" y="207" text-anchor="middle" fill="#f4f6fa" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" letter-spacing="2">VOLEYBOL TAKIMI</text>
-<path d="M120 211 124 218 132 219 126 225 127 232 120 228 113 232 114 225 108 219 116 218Z" fill="#e5233e" stroke="#fff" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 560" role="img" aria-labelledby="title">
+<title id="title">GİB Voleybol takım arması</title>
+<defs><linearGradient id="navy" x2="1" y2="1"><stop stop-color="#244477"/><stop offset="1" stop-color="#091632"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset="1" stop-color="#bd8e37"/></linearGradient></defs>
+<path d="M256 18 474 92v176c0 133-89 219-218 274C127 487 38 401 38 268V92Z" fill="#c89d4c"/>
+<path d="M256 31 460 101v166c0 122-80 202-204 256C132 469 52 389 52 267V101Z" fill="url(#navy)" stroke="#fff" stroke-width="9"/>
+<path d="M75 120 256 58l181 62v143c0 103-66 174-181 226C141 437 75 366 75 263Z" fill="none" stroke="#c89d4c" stroke-width="5"/>
+<g fill="#f6f1e5" stroke="#c99b42" stroke-width="3"><path d="M126 196v-26l15-16 15 16v26zM119 196h45v7h-45z"/><path d="M177 196v-42l20-20 20 20v42zM171 196h52v7h-52z"/><path d="M278 196v-34l18-18 18 18v34zM272 196h52v7h-52z"/><path d="M339 196v-24l16-16 16 16v24zM333 196h44v7h-44z"/></g>
+<path d="M240 155h32v-28h-32zM232 127h48l-24-25z" fill="#c99b42"/>
+<path d="M256 77 261 91 276 91 264 100 269 114 256 105 243 114 248 100 236 91 251 91Z" fill="#fff"/>
+<path d="M108 215h296v8H108z" fill="#c91f35"/><path d="M108 230h296v5H108z" fill="#fff"/>
+<text x="256" y="341" text-anchor="middle" font-family="Arial,sans-serif" font-size="105" font-weight="900" letter-spacing="2" fill="#fff">GİB</text>
+<g transform="translate(256 414)" fill="none" stroke="#c99b42" stroke-width="8" stroke-linecap="round"><path d="M-110 18C-145-8-143-49-122-75M-122-75l-3 29M-122-75l26 10M110 18C145-8 143-49 122-75M122-75l3 29M122-75l-26 10"/></g>
+<circle cx="256" cy="432" r="53" fill="#fff" stroke="#c99b42" stroke-width="8"/>
+<path d="M225 399c25 9 44 26 57 52M211 429c28-9 57-6 88 10M244 381c-8 28-8 58 1 101M286 392c-26 19-44 44-54 75" fill="none" stroke="#c91f35" stroke-width="7" stroke-linecap="round"/>
 </svg>
