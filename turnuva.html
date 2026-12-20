@@ -52,6 +52,7 @@ tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafb
 .formline{display:flex;justify-content:center;align-items:center;gap:4px}
 .form-chip{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-size:10px;font-weight:1000}
 .form-chip.win{background:#e8f6ee;color:#16804b}
+.form-chip.win21{background:#fff1dc;color:#c77712}
 .form-chip.onepoint{background:#fff1dc;color:#c77712}
 .form-chip.loss{background:#fff0f1;color:#bc2a40}
 .form-chip.empty{background:#f0f2f5;color:#9aa2af}
@@ -138,7 +139,7 @@ tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafb
     <tbody id="standingRows"></tbody>
   </table>
   </div>
-  <p class="prob-note">Son 3 maç: <strong style="color:#16804b">✓</strong> Galibiyet (2–3 puan) · <strong style="color:#c77712">–</strong> 1 puanlık mağlubiyet (2–1) · <strong style="color:#bc2a40">×</strong> Puan alınamayan mağlubiyet (2–0). Henüz oynanmamış üçüncü maç boş gösterilir.</p>
+  <p class="prob-note">Son 3 maç: <strong style="color:#16804b">✓</strong> 2–0 galibiyet (3 puan) · <strong style="color:#c77712">✓</strong> 2–1 galibiyet (2 puan) · <strong style="color:#c77712">–</strong> 2–1 mağlubiyet (1 puan) · <strong style="color:#bc2a40">×</strong> 2–0 mağlubiyet (0 puan). Henüz oynanmamış üçüncü maç boş gösterilir.</p>
   <section class="section" id="gib-olasilik" style="margin:16px 0 0;background:#fbfcfe">
     <div class="sectionhead">
       <h2>GİB sıralama tahmini</h2>
@@ -248,9 +249,9 @@ function renderStandings(){
  const ranked=calculateFinalStandings();
  document.getElementById("standingRows").innerHTML=ranked.map((s,i)=>{
   const chips=s.form.slice(-3).map(v=>{
-   const cls=v==="W"?"win":v==="P1"?"onepoint":"loss";
-   const symbol=v==="W"?"✓":v==="P1"?"–":"×";
-   const title=v==="W"?"Galibiyet: 2 veya 3 puan":v==="P1"?"2-1 mağlubiyet: 1 puan":"2-0 mağlubiyet: 0 puan";
+   const cls=v==="W20"?"win":v==="W21"?"win21":v==="P1"?"onepoint":"loss";
+   const symbol=v==="W20"||v==="W21"?"✓":v==="P1"?"–":"×";
+   const title=v==="W20"?"2-0 galibiyet: 3 puan":v==="W21"?"2-1 galibiyet: 2 puan":v==="P1"?"2-1 mağlubiyet: 1 puan":"2-0 mağlubiyet: 0 puan";
    return '<span class="form-chip '+cls+'" title="'+title+'">'+symbol+'</span>';
   }).join("");
   return '<tr><td><span class="rank '+(i===0?'top1':i===1?'top2':i===2?'top3':i===8?'bottom9':'')+'">'+(i+1)+'</span></td><td><span class="teamname">'+esc(s.name)+'</span></td><td>'+s.played+'</td><td>'+s.wins+'</td><td>'+s.losses+'</td><td>'+s.setsFor+'</td><td>'+s.setsAgainst+'</td><td class="points">'+s.points+'</td><td><div class="formline">'+chips+'</div></td></tr>';
@@ -270,8 +271,8 @@ function calculateFinalStandings(){
   left.played++;right.played++;
   left.setsFor+=a;left.setsAgainst+=b;
   right.setsFor+=b;right.setsAgainst+=a;
-  if(a>b){left.wins++;right.losses++;left.points+=a===2&&b===0?3:2;right.points+=b===1?1:0;left.form.push("W");right.form.push(b===1?"P1":"L");}
-  else if(b>a){right.wins++;left.losses++;right.points+=b===2&&a===0?3:2;left.points+=a===1?1:0;right.form.push("W");left.form.push(a===1?"P1":"L");}
+  if(a>b){left.wins++;right.losses++;left.points+=a===2&&b===0?3:2;right.points+=b===1?1:0;left.form.push(b===1?"W21":"W20");right.form.push(b===1?"P1":"L");}
+  else if(b>a){right.wins++;left.losses++;right.points+=b===2&&a===0?3:2;left.points+=a===1?1:0;right.form.push(a===1?"W21":"W20");left.form.push(a===1?"P1":"L");}
  });
  return stats.sort((a,b)=>b.points-a.points||((b.setsFor-b.setsAgainst)-(a.setsFor-a.setsAgainst))||b.setsFor-a.setsFor||b.wins-a.wins||a.index-b.index);
 }
