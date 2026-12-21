@@ -23,6 +23,8 @@ h2{font-size:22px;color:var(--navy);margin:0}
 .filter{max-width:300px;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);font:inherit}
 .week{margin-top:13px}.weektitle{display:flex;align-items:center;gap:9px;margin:0 0 7px;color:var(--navy);font-size:12px;font-weight:900}.weektitle:after{content:"";height:1px;background:var(--line);flex:1}
 .fixtures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.bye-note{display:flex;align-items:center;gap:7px;margin:0 0 9px;padding:8px 11px;border:1px solid #f0dfb5;border-radius:9px;background:#fff9e9;color:#76591b;font-size:11px;line-height:1.4}.bye-note strong{color:#62460d}.bye-note.none{border-color:#e3e8ef;background:#f7f9fb;color:#727b8c}.bye-note .bye-icon{font-size:14px;flex:0 0 auto}
+
 .fixture{border:1px solid var(--line);border-radius:10px;padding:8px 9px;background:#fff;min-width:0;transition:.18s}
 .fixture:hover{border-color:#bdc8d9;box-shadow:0 5px 16px #14203a0b}
 .fixture.pending{background:#fafbfc;border-style:dashed}
@@ -233,7 +235,13 @@ function renderFixtures(){
  if(!data.length){root.innerHTML='<div class="empty">Maç bulunamadı.</div>';return;}
  root.innerHTML=groups.map(g=>{
   const title=g.week===4?"Diğer karşılaşmalar":g.week+". hafta";
-  return '<div class="week"><div class="weektitle">'+title+'</div><div class="fixtures">'+g.items.map(m=>{
+  const weekMatches=matches.filter(m=>m[5]===g.week);
+  const activeTeams=new Set(weekMatches.flatMap(m=>[m[3],m[4]]));
+  const byeTeams=teams.filter((t,i)=>!activeTeams.has(i));
+  const byeText=byeTeams.length
+   ?'<div class="bye-note"><span class="bye-icon">⏸</span><span><strong>Bu hafta bay geçen:</strong> '+byeTeams.map(esc).join(", ")+'</span></div>'
+   :'<div class="bye-note none"><span class="bye-icon">✓</span><span>Bay geçen takım yok.</span></div>';
+  return '<div class="week"><div class="weektitle">'+title+'</div>'+byeText+'<div class="fixtures">'+g.items.map(m=>{
    const noDate=!m[1],hasResult=!!m[6];
    const when=noDate?"Takvim açıklanacak":trDate(m[1])+" · "+m[2];
    const [leftSets,rightSets]=hasResult?m[6].split("-").map(Number):[null,null];
