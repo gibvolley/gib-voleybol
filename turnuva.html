@@ -220,11 +220,11 @@ teams.forEach((t,i)=>{const o=document.createElement("option");o.value=String(i)
 function renderFixtures(){
  const selected=filter.value;
  const data=matches.filter(m=>selected===""||m[3]===Number(selected)||m[4]===Number(selected));
- const groups=[1,2,3,4].map(w=>({week:w,items:data.filter(m=>m[5]===w)})).filter(g=>g.items.length);
+ const groups=[1,2,3,4,5].map(w=>({week:w,items:data.filter(m=>m[5]===w)})).filter(g=>g.items.length);
  const root=document.getElementById("fixtureList");
  if(!data.length){root.innerHTML='<div class="empty">Maç bulunamadı.</div>';return;}
  root.innerHTML=groups.map(g=>{
-  const title=g.week===4?"Diğer karşılaşmalar":g.week+". hafta";
+  const title=g.week===5?"Kalan maçlar":g.week+". hafta";
   const weekMatches=matches.filter(m=>m[5]===g.week);
   const activeTeams=new Set(weekMatches.flatMap(m=>[m[3],m[4]]));
   const byeTeams=teams.filter((t,i)=>!activeTeams.has(i));
